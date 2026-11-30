@@ -1,66 +1,66 @@
-
 # CLAUDE.md
 
-Behavioral guidelines to reduce common LLM coding mistakes. Merge with project-specific instructions as needed.
+Orientações para trabalhar neste repositório: o site da marca **Artes Manuais | Personalizados** (canecas, copos, camisetas e peças sob encomenda, Fortaleza). O `README.md` explica o site para quem cadastra produtos; este arquivo diz como mexer no código.
 
-**Tradeoff:** These guidelines bias toward caution over speed. For trivial tasks, use judgment.
+## O projeto
 
-## 1. Think Before Coding
+Site estático no GitHub Pages. Não há build, gerenciador de pacotes, banco de dados nem testes automatizados. Cada página é um único `.html` com CSS e JavaScript embutidos.
 
-**Don't assume. Don't hide confusion. Surface tradeoffs.**
+| Arquivo | O que é |
+|---|---|
+| `index.html` | Vitrine. Listas `canecas` e `camisetas` no fim do `<script>`. |
+| `loja.html` | Vitrine com sacola e Pix estático. Configuração no começo do `<script>`: `PIX`, `PIX_DESCONTO`, `CATS`, `PRODUTOS`. |
+| `pedido.html` | Simulador "Monte seu pedido". Configuração no começo do `<script>`: `PRODUTOS`, `ENCOMENDA`. |
+| `calculadora.html` | Calculadora de preços de uso interno. Nenhuma outra página aponta para ela; guarda os dados no `localStorage` do navegador. |
+| `js/qrcode.js` | Biblioteca de terceiros (qrcode-generator, MIT). Não editar. |
+| `img/` | Fotos dos produtos, `favicon.png` e `og.png`. |
 
-Before implementing:
-- State your assumptions explicitly. If uncertain, ask.
-- If multiple interpretations exist, present them - don't pick silently.
-- If a simpler approach exists, say so. Push back when warranted.
-- If something is unclear, stop. Name what's confusing. Ask.
+A única dependência externa é o Google Fonts.
 
-## 2. Simplicity First
+## Regras do projeto
 
-**Minimum code that solves the problem. Nothing speculative.**
+- **Produto em três lugares.** A lista de produtos está repetida em `index.html`, `loja.html` e `pedido.html`, cada uma com formato próprio. Cadastrar, renomear, mudar preço ou remover um produto exige atualizar as três. Não unifique as listas sem pedido.
+- **Duas fotos por produto.** `img/nome.webp` (900 px de largura) e `img/nome-sm.webp` (480 px), em retrato 4:5. O `nome` é o identificador usado nas listas.
+- **`MODO` igual nos três arquivos.** `index.html`, `loja.html` e `pedido.html` têm `const MODO = "...";` (`catalogo`, `vitrine` ou `loja`). O valor decide se o site mostra preço, aceita Pix e envia para fora de Fortaleza, e depende da situação fiscal da loja. Nunca troque o modo sem pedido explícito, e nunca deixe os arquivos com valores diferentes. Para saber o modo atual, leia o código, não o README.
+- **Dados de contato e pagamento.** Número do WhatsApp, chave Pix, nome e cidade do recebedor só mudam com pedido explícito. Um erro aqui manda o dinheiro ou o pedido para o lugar errado.
+- **Preço não se inventa.** Se o preço de um produto não foi informado, pergunte.
+- **Textos do site em português do Brasil**, no tom que as páginas já usam. Mensagens de commit também em português.
 
-- No features beyond what was asked.
-- No abstractions for single-use code.
-- No "flexibility" or "configurability" that wasn't requested.
-- No error handling for impossible scenarios.
-- If you write 200 lines and it could be 50, rewrite it.
+## Como conferir uma mudança
 
-Ask yourself: "Would a senior engineer say this is overcomplicated?" If yes, simplify.
+Abra a página alterada no navegador e exercite o que mudou (filtro, sacola, link do WhatsApp, código Pix). Confira também em largura de celular: a maior parte das clientes chega pelo Instagram e pelo WhatsApp.
 
-## 3. Surgical Changes
+## 1. Pensar antes de mexer
 
-**Touch only what you must. Clean up only your own mess.**
+**Não presuma. Não esconda dúvida. Mostre as alternativas.**
 
-When editing existing code:
-- Don't "improve" adjacent code, comments, or formatting.
-- Don't refactor things that aren't broken.
-- Match existing style, even if you'd do it differently.
-- If you notice unrelated dead code, mention it - don't delete it.
+- Declare as premissas. Na dúvida, pergunte.
+- Se o pedido admite mais de uma leitura, apresente as leituras em vez de escolher em silêncio.
+- Se existe um caminho mais simples, diga. Discorde quando houver motivo.
+- Se algo não está claro, pare e diga o que está confuso.
 
-When your changes create orphans:
-- Remove imports/variables/functions that YOUR changes made unused.
-- Don't remove pre-existing dead code unless asked.
+## 2. Simplicidade primeiro
 
-The test: Every changed line should trace directly to the user's request.
+**O mínimo de código que resolve o pedido. Nada especulativo.**
 
-## 4. Goal-Driven Execution
+- Nenhuma funcionalidade além do que foi pedido.
+- Nenhuma abstração para código usado uma vez só.
+- Nenhuma "flexibilidade" ou configuração que ninguém pediu.
+- Nenhum tratamento de erro para cenário impossível.
+- Nada de framework, etapa de build, dependência nova ou divisão das páginas em vários arquivos sem pedido. O site funciona porque é simples de editar e de publicar.
 
-**Define success criteria. Loop until verified.**
+## 3. Mudanças cirúrgicas
 
-Transform tasks into verifiable goals:
-- "Add validation" → "Write tests for invalid inputs, then make them pass"
-- "Fix the bug" → "Write a test that reproduces it, then make it pass"
-- "Refactor X" → "Ensure tests pass before and after"
+**Mexa só no necessário. Limpe só a sua própria bagunça.**
 
-For multi-step tasks, state a brief plan:
-```
-1. [Step] → verify: [check]
-2. [Step] → verify: [check]
-3. [Step] → verify: [check]
-```
+- Não "melhore" código, comentário ou formatação vizinhos.
+- Não refatore o que não está quebrado.
+- Siga o estilo de cada arquivo, mesmo que você fizesse diferente. Os arquivos não têm o mesmo estilo entre si (`WPP` em um, `WHATS` em outro): não padronize sem pedido.
+- Se notar código morto ou informação desatualizada sem relação com o pedido, avise em vez de apagar.
+- Remova o que a sua mudança deixou sem uso; não remova o que já estava sem uso antes.
 
-Strong success criteria let you loop independently. Weak criteria ("make it work") require constant clarification.
+O teste: cada linha alterada deve se ligar diretamente ao pedido.
 
 ---
 
-**These guidelines are working if:** fewer unnecessary changes in diffs, fewer rewrites due to overcomplication, and clarifying questions come before implementation rather than after mistakes.
+Adaptado de [forrestchang/andrej-karpathy-skills](https://github.com/forrestchang/andrej-karpathy-skills).
