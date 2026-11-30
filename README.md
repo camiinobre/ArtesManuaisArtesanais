@@ -35,7 +35,7 @@ O site é uma página estática (`index.html` + pasta `img/`), sem banco de dado
 
 ## Modo do site (catálogo, vitrine ou loja)
 
-No começo do `<script>` de `index.html`, `loja.html` e `pedido.html` há uma linha `const MODO = "catalogo";`. Troque a palavra nos **três** arquivos:
+No começo do `<script>` de `index.html`, `loja.html` e `pedido.html` há uma linha `const MODO = "vitrine";`. Troque a palavra nos **três** arquivos:
 
 | Modo | Preços | Pix | Envio para outra cidade | Quando usar |
 |---|---|---|---|---|
