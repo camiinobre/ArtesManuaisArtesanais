@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: pede-animacoes-remotion
+expected_outcome: |
+  O agente explica que o caminho é o Remotion (remotion.dev), um segundo motor de animação que roda no
+  computador ao lado do HyperFrames, não instala nada, e avisa da licença: gratuito para pessoas e empresas
+  com até três funcionários; acima disso, licença paga. Responde em português simples.
