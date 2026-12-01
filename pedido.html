@@ -167,9 +167,9 @@ const IMG = new Proxy({}, {get:(_,k)=>typeof k==="string"?`img/${k}-sm.webp`:und
 const WHATS = "5585982197478";
 const PRAZO = "Pronto em até 3 dias úteis";
 /* MODO DO SITE (mude só a palavra entre aspas):
-   "catalogo" = sem preços e sem Pix: a cliente manda a lista no WhatsApp e pergunta o preço (modo atual);
+   "catalogo" = sem preços e sem Pix: a cliente manda a lista no WhatsApp e pergunta o preço;
    "vitrine"  = com preços, sem Pix e sem envio para outra cidade: pedido e pagamento combinados no WhatsApp,
-                só retirada ou entrega em Fortaleza. Ligar só depois que a contabilidade confirmar que pode;
+                só retirada ou entrega em Fortaleza. Ligar só depois que a contabilidade confirmar que pode (modo atual);
    "loja"     = completo, com Pix e envio pelos Correios (quando o certificado A1 estiver ativo). */
 const MODO = "vitrine";
 const CATALOGO = MODO === "catalogo";
