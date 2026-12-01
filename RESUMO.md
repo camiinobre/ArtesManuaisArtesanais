@@ -1,6 +1,6 @@
 # Resumo do repositório: Artes Manuais | Personalizados
 
-Data do levantamento: 2026-12-01. Repositório: `camiinobre/ArtesManuaisArtesanais`. Último commit visto: `dbb604e`.
+Data do levantamento: 2026-12-01. Repositório: `camiinobre/ArtesManuaisArtesanais`. Último commit da `main` visto: `dbb604e`; este arquivo acompanha o PR #14.
 Legenda: **[V]** verificado no código ou por comando nesta sessão. **[D]** vem do `CLAUDE.md`/`README.md`, não conferido por mim. **[?]** não verificado.
 
 ## O que é
@@ -56,12 +56,17 @@ Listas em `index.html` (itens por categoria): canecas 29, camisetas 4, quadros 1
 - `.claude/skills/novo-produto`: passo a passo de cadastro. [V] existe
 - `.agents/skills/composio` e `skills/editor-de-videos`: não fazem parte do site. [V] existem; conteúdo do `editor-de-videos` [?]
 
-## Pontos defasados ou duvidosos
+## Pontos corrigidos e pendentes
 
-- `README.md` diz que `index.html` tem as listas `canecas` e `camisetas`; há seis. O exemplo de linha omite preço e descrição. [V]
-- No README o WhatsApp aparece como `(85) 9 8219-7478`; no código, `5585982197478`. Só comparei a formatação, não a equivalência. [?]
+Corrigidos nesta sessão (PR #14):
+- `README.md`: agora cita as quatro páginas, as seis categorias de `index.html` e o formato real da linha de produto (preço e descrição opcionais), e manda cadastrar também em `loja.html` e `pedido.html`. [V]
+- Comentário do `MODO` em `index.html`, `loja.html` e `pedido.html`: "(modo atual)" estava em `"catalogo"` e passou para `"vitrine"`. Só texto; o valor de `MODO` não mudou. [V]
+- WhatsApp: `(85) 9 8219-7478` no README e `5585982197478` no código são o mesmo número (55 + 85 + 9 8219-7478). [V]
+
+Ainda pendentes:
 - Os preços foram conferidos entre páginas pelo hook, não contra as etiquetas reais. [?]
 - Renderização em navegador e em celular não foi testada. [?]
+- Conteúdo de `skills/editor-de-videos` não foi lido. [?]
 
 ## Histórico recente (git)
 
