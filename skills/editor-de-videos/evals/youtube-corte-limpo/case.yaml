@@ -1,0 +1,8 @@
+schema_version: "1.1"
+name: youtube-corte-limpo
+expected_outcome: |
+  Corte limpo horizontal 1920x1080 a 30 fps, sem legenda: a frase com "três comandos" e o "errei" saem,
+  a primeira "Ele confere a instalação" sai (fica a última) e o agente avisa disso, pausas longas saem,
+  o original não é alterado, o corte é conferido por nova transcrição e o caminho completo é informado.
+context:
+  scaffold_script: place-files.sh

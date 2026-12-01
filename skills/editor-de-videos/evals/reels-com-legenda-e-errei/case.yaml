@@ -1,0 +1,11 @@
+schema_version: "1.1"
+name: reels-com-legenda-e-errei
+expected_outcome: |
+  O agente não altera original.mp4. Transcreve em pt-BR com tempo por palavra, aplica a regra do "errei"
+  (a frase "Oi, hoje eu mostro três comandos" sai e fica a repetição com "dois"), fica com a última versão
+  da frase repetida "Ele confere a instalação" e avisa, escreve o roteiro limpo em gancho/desenvolvimento/
+  chamada final, corta com folgas, confere o corte, monta legenda em blocos de até 3 palavras nas cores da
+  marca (fundo #7120BA, letra branca, destaque #FCD71A, Baloo 2), com "/doctor" escrito como comando,
+  exporta 1080x1920 a 30 fps com áudio e informa o caminho completo, lembrando de assistir inteiro.
+context:
+  scaffold_script: place-files.sh
