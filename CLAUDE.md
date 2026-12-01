@@ -28,7 +28,7 @@ python3 -m http.server 8765
 - **Produto em três lugares.** A lista de produtos está repetida em `index.html`, `loja.html` e `pedido.html`, cada uma com formato próprio. Cadastrar, renomear, mudar preço ou remover um produto exige atualizar as três. Não unifique as listas sem pedido.
 - **Duas fotos por produto.** `img/nome.webp` (900 px de largura) e `img/nome-sm.webp` (480 px), em retrato 4:5. O `nome` é o identificador usado nas listas.
 - **`MODO` igual nos três arquivos.** `index.html`, `loja.html` e `pedido.html` têm `const MODO = "...";` (`catalogo`, `vitrine` ou `loja`). O valor decide se o site mostra preço, aceita Pix e envia para fora de Fortaleza, e depende da situação fiscal da loja. Nunca troque o modo sem pedido explícito, e nunca deixe os arquivos com valores diferentes. Para saber o modo atual, leia o código, não o README.
-- **Dados de contato e pagamento.** Número do WhatsApp, chave Pix, nome e cidade do recebedor só mudam com pedido explícito. Um erro aqui manda o dinheiro ou o pedido para o lugar errado.
+- **Dados de contato e pagamento.** Número do WhatsApp, chave Pix, nome e cidade do recebedor só mudam com pedido explícito. Um erro aqui manda o dinheiro ou o pedido para o lugar errado. O hook `.claude/hooks/protege-pagamento.py` pede confirmação quando uma edição muda o número do WhatsApp (constante, link `wa.me` ou o número escrito na tela) ou a chave, o nome ou a cidade do Pix. Ele só vê edições feitas pelas ferramentas de edição, não por comando de shell.
 - **Preço não se inventa.** Se o preço de um produto não foi informado, pergunte.
 - **Textos do site em português do Brasil**, no tom que as páginas já usam. Mensagens de commit também em português.
 
