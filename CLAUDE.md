@@ -27,7 +27,7 @@ python3 -m http.server 8765
 
 - **Produto em três lugares.** A lista de produtos está repetida em `index.html`, `loja.html` e `pedido.html`, cada uma com formato próprio. Cadastrar, renomear, mudar preço ou remover um produto exige atualizar as três. Não unifique as listas sem pedido.
 - **Duas fotos por produto.** `img/nome.webp` (900 px de largura) e `img/nome-sm.webp` (480 px), em retrato 4:5. O `nome` é o identificador usado nas listas.
-- **`MODO` igual nos três arquivos.** `index.html`, `loja.html` e `pedido.html` têm `const MODO = "...";` (`catalogo`, `vitrine` ou `loja`). O valor decide se o site mostra preço, aceita Pix e envia para fora de Fortaleza, e depende da situação fiscal da loja. Nunca troque o modo sem pedido explícito, e nunca deixe os arquivos com valores diferentes. Para saber o modo atual, leia o código, não o README.
+- **`MODO` igual nos três arquivos.** `index.html`, `loja.html` e `pedido.html` têm `const MODO = "...";` (`catalogo`, `vitrine` ou `loja`). O valor decide se o site mostra preço, aceita Pix e envia para fora de Fortaleza, e depende da situação fiscal da loja. Nunca troque o modo sem pedido explícito, e nunca deixe os arquivos com valores diferentes. Para saber o modo atual, busque `const MODO` nos três arquivos, sem ler os arquivos inteiros e sem confiar no README.
 - **Dados de contato e pagamento.** Número do WhatsApp, chave Pix, nome e cidade do recebedor só mudam com pedido explícito. Um erro aqui manda o dinheiro ou o pedido para o lugar errado. O hook `.claude/hooks/protege-pagamento.py` pede confirmação quando uma edição muda o número do WhatsApp (constante, link `wa.me` ou o número escrito na tela) ou a chave, o nome ou a cidade do Pix. Ele só vê edições feitas pelas ferramentas de edição, não por comando de shell.
 - **Preço não se inventa.** Se o preço de um produto não foi informado, pergunte.
 - **Textos do site em português do Brasil**, no tom que as páginas já usam. Mensagens de commit também em português.
@@ -97,6 +97,18 @@ Abra a página alterada no navegador e exercite o que mudou (filtro, sacola, lin
 - Remova o que a sua mudança deixou sem uso; não remova o que já estava sem uso antes.
 
 O teste: cada linha alterada deve se ligar diretamente ao pedido.
+
+## 4. Economia de contexto
+
+- Busque primeiro, depois leia: ache o trecho com busca e abra só ele, não o arquivo inteiro.
+- Exploração ampla do projeto e saídas com mais de ~40 linhas (logs, testes) vão para um subagente, que devolve só um resumo curto. A saída do hook de conferência, que é curta, fica na conversa.
+- Subagentes só pesquisam e leem. Edição de WhatsApp, Pix e preço fica na conversa principal.
+- Mostre só as linhas alteradas. Imprima o arquivo inteiro só se eu pedir.
+- Não repita o que já combinamos nem o que eu escrevi, premissas incluídas.
+- Brevidade não substitui a seção 1: pedido ambíguo se pergunta antes, em uma ou duas linhas.
+- Avisos da seção 3 (código morto, informação desatualizada) vão em uma linha, no fim da resposta.
+- Quando a tarefa mudar ou a conversa ficar longa, sugira `/clear` ou `/compact`. Antes de sugerir `/clear`, diga em uma linha o que precisa ir para o CLAUDE.md.
+- Respostas curtas: o resultado e o próximo passo. Detalhes só sob pedido.
 
 ---
 
