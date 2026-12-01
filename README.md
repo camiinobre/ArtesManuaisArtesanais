@@ -2,7 +2,7 @@
 
 Site vitrine da marca **Artes Manuais | Personalizados**: canecas, copos, camisetas e peças sob encomenda feitas à mão em Fortaleza.
 
-O site é uma página estática (`index.html` + pasta `img/`), sem banco de dados, hospedada grátis no GitHub Pages.
+O site é estático, sem banco de dados, hospedado grátis no GitHub Pages. Páginas: `index.html` (vitrine), `loja.html` (sacola e Pix), `pedido.html` (monte seu pedido) e `calculadora.html` (uso interno), mais a pasta `img/` com as fotos.
 
 ## Como adicionar um produto
 
