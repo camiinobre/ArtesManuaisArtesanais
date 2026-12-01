@@ -8,14 +8,20 @@ Site estático no GitHub Pages. Não há build, gerenciador de pacotes, banco de
 
 | Arquivo | O que é |
 |---|---|
-| `index.html` | Vitrine. Listas `canecas` e `camisetas` no fim do `<script>`. |
-| `loja.html` | Vitrine com sacola e Pix estático. Configuração no começo do `<script>`: `PIX`, `PIX_DESCONTO`, `CATS`, `PRODUTOS`. |
-| `pedido.html` | Simulador "Monte seu pedido". Configuração no começo do `<script>`: `PRODUTOS`, `ENCOMENDA`. |
+| `index.html` | Vitrine. Uma lista por categoria no fim do `<script>`: `canecas`, `camisetas`, `quadros`, `bottons`, `imas`, `natal`. Formato `['arquivo','Nome','Tipo',preco,'descricao']`. |
+| `loja.html` | Vitrine com sacola e Pix estático. Configuração no começo do `<script>`: `PIX`, `PIX_DESCONTO`, `CATS`, `PRODUTOS`. Formato `P("arquivo","categoria","Tipo","Nome",preco,{...})`. |
+| `pedido.html` | Simulador "Monte seu pedido". Configuração no começo do `<script>`: `PRODUTOS`, `ENCOMENDA`. Formato `C("arquivo","Tipo","Nome",preco,{...})`. É a única página com tema escuro além da loja. |
 | `calculadora.html` | Calculadora de preços de uso interno. Nenhuma outra página aponta para ela; guarda os dados no `localStorage` do navegador. |
 | `js/qrcode.js` | Biblioteca de terceiros (qrcode-generator, MIT). Não editar. |
 | `img/` | Fotos dos produtos, `favicon.png` e `og.png`. |
 
 A única dependência externa é o Google Fonts.
+
+Para ver o site localmente:
+
+```bash
+python3 -m http.server 8765
+```
 
 ## Regras do projeto
 
@@ -26,9 +32,40 @@ A única dependência externa é o Google Fonts.
 - **Preço não se inventa.** Se o preço de um produto não foi informado, pergunte.
 - **Textos do site em português do Brasil**, no tom que as páginas já usam. Mensagens de commit também em português.
 
+## Modos do site
+
+| Modo | Preços | Pix | Envio para outra cidade |
+| --- | --- | --- | --- |
+| `catalogo` | ocultos | não | sim, frete a combinar |
+| `vitrine` | visíveis | não | não, só retirada ou entrega em Fortaleza |
+| `loja` | visíveis | sim | sim |
+
+Ao mexer em preço, Pix ou entrega, confira o resultado nos três modos: cada um esconde partes diferentes da página. A regra de nunca trocar o `MODO` sem pedido explícito está em "Regras do projeto".
+
+## Produto novo
+
+1. Duas fotos em `img/` (regra acima). `.claude/skills/novo-produto/fotos.py` gera as duas a partir da original.
+2. Linha nas três listas, no formato de cada página.
+3. Variação de cor não é produto novo no simulador nem na loja: entra em `fotoCor` do produto principal (ver `estrela-marrom` e `nordeste-preta`), mas tem linha própria em `index.html`.
+4. O preço é o mesmo nas páginas em que aparece.
+
+O skill `/novo-produto` faz esse passo a passo. O hook `.claude/hooks/confere-produtos.py` roda sozinho depois de cada edição do Claude nessas páginas ou em `img/` e acusa produto faltando, foto faltando, preço diferente e `MODO` diferente, inválido ou ausente. Para rodar à mão:
+
+```bash
+python3 .claude/hooks/confere-produtos.py
+```
+
+## Estilo
+
+- Cada página declara as próprias variáveis CSS, e os nomes não batem: `--papel` é o fundo em `index.html` e `pedido.html` e é o cartão em `calculadora.html`; `--tinta` e `--linha` têm valores diferentes. Mudança de cor precisa ser conferida página por página.
+- Cores da marca: índigo `#2A0BA8`, girassol `#FCD71A`, hibisco `#7120BA`, aquarela `#AED4F3`, papel `#FBF5E8`.
+- Baloo 2 nos títulos e botões, Nunito no texto, Caveat só no que seria escrito à mão (nome da arte, legenda, assinatura).
+- Texto da interface só com a primeira letra maiúscula, sem emoji e sem ponto de exclamação, e preço no formato `R$ 8,00`. A exceção são os quatro emojis da mensagem pronta do WhatsApp da loja, que ficam.
+- Contraste: em `pedido.html` e `loja.html`, borda de controle usa `--borda-campo` (não `--linha`) e o foco usa `--foco`. Link sem classe é `--indigo`.
+
 ## Como conferir uma mudança
 
-Abra a página alterada no navegador e exercite o que mudou (filtro, sacola, link do WhatsApp, código Pix). Confira também em largura de celular: a maior parte das clientes chega pelo Instagram e pelo WhatsApp.
+Abra a página alterada no navegador e exercite o que mudou (filtro, sacola, link do WhatsApp, código Pix). Confira também em largura de celular: a maior parte das clientes chega pelo Instagram e pelo WhatsApp. Depois rode o hook de conferência (comando acima).
 
 ## 1. Pensar antes de mexer
 
