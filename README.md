@@ -2,16 +2,18 @@
 
 Site vitrine da marca **Artes Manuais | Personalizados**: canecas, copos, camisetas e peças sob encomenda feitas à mão em Fortaleza.
 
-O site é uma página estática (`index.html` + pasta `img/`), sem banco de dados, hospedada grátis no GitHub Pages.
+O site é estático (`index.html`, `loja.html`, `pedido.html` e a pasta `img/`), sem banco de dados, hospedado grátis no GitHub Pages. A `calculadora.html` é de uso interno.
 
 ## Como adicionar um produto
 
 1. Coloque duas versões da foto em `img/`: `nome.webp` (900 px de largura) e `nome-sm.webp` (480 px), em retrato 4:5.
-2. No final do `index.html`, acrescente uma linha na lista `canecas` ou `camisetas`:
+2. No final do `index.html`, acrescente uma linha na lista da categoria (`canecas`, `camisetas`, `quadros`, `bottons`, `imas` ou `natal`):
    ```js
-   ['nome','Frase ou nome da arte','Caneca'],
+   ['arquivo','Frase ou nome da arte','Tipo',preco,'descricao'],
    ```
-3. Salve e envie. O link "Pedir esta no WhatsApp" é gerado sozinho.
+   `preco` e `descricao` são opcionais.
+3. Cadastre o mesmo produto, com o mesmo preço, em `loja.html` e `pedido.html` (ver as seções abaixo).
+4. Salve e envie. O link "Pedir esta no WhatsApp" é gerado sozinho.
 
 ## Contatos usados no site
 
