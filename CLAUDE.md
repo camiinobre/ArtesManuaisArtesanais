@@ -14,8 +14,11 @@ Site estático no GitHub Pages. Não há build, gerenciador de pacotes, banco de
 | `calculadora.html` | Calculadora de preços de uso interno. Nenhuma outra página aponta para ela; guarda os dados no `localStorage` do navegador. |
 | `js/qrcode.js` | Biblioteca de terceiros (qrcode-generator, MIT). Não editar. |
 | `img/` | Fotos dos produtos, `favicon.png` e `og.png`. |
+| `skills/editor-de-videos/` | Skill de edição de vídeo (legendas com HyperFrames) e painel local em `painel/` (Node sem dependências, só Windows). Não faz parte do site e nada nas páginas aponta para ele. |
 
 A única dependência externa é o Google Fonts.
+
+Tudo o que está no repositório é publicado pelo GitHub Pages, inclusive `skills/`. Não coloque nada privado ali. Fonte nova entra com o texto da licença OFL ao lado.
 
 Para ver o site localmente:
 
@@ -31,6 +34,7 @@ python3 -m http.server 8765
 - **Dados de contato e pagamento.** Número do WhatsApp, chave Pix, nome e cidade do recebedor só mudam com pedido explícito. Um erro aqui manda o dinheiro ou o pedido para o lugar errado. O hook `.claude/hooks/protege-pagamento.py` pede confirmação quando uma edição muda o número do WhatsApp (constante, link `wa.me` ou o número escrito na tela) ou a chave, o nome ou a cidade do Pix. Ele só vê edições feitas pelas ferramentas de edição, não por comando de shell.
 - **Preço não se inventa.** Se o preço de um produto não foi informado, pergunte.
 - **Textos do site em português do Brasil**, no tom que as páginas já usam. Mensagens de commit também em português.
+- **Paleta e legenda do vídeo em dois lugares.** `skills/editor-de-videos/marca.md` repete as cores da marca; ao mudar a paleta do site, atualize os dois. O Whisper da skill usa `~/.venvs/whisper`.
 
 ## Modos do site
 
