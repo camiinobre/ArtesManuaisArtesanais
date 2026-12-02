@@ -1,7 +1,7 @@
 # Comandos de cada passo (testados com HyperFrames 0.9.41, FFmpeg 6.1, Node 22, Python 3.13)
 
 Substitua `SKILL` pela pasta desta skill (`~/.claude/skills/editor-de-videos`) e `PY` pelo Python do
-ambiente do Whisper (`~/.whisper-env/bin/python` no Mac; `$HOME\.whisper-env\Scripts\python` no Windows).
+ambiente do Whisper (`~/.venvs/whisper/bin/python` no Mac; `$HOME\.venvs\whisper\Scripts\python` no Windows).
 Trabalhe dentro de `~/Videos-editados/<nome>/`. Se a pessoa disser onde está o Python do Whisper (por exemplo
 na variável `WHISPER_PY`), use esse caminho. Exporte `HYPERFRAMES_NO_TELEMETRY=1` antes dos comandos `npx hyperframes`.
 

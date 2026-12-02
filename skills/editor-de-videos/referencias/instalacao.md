@@ -23,15 +23,15 @@ Windows: feche e reabra o PowerShell depois de instalar, para o PATH atualizar.
 
 ```bash
 # Mac / Linux
-python3 -m venv ~/.whisper-env
-~/.whisper-env/bin/pip install --upgrade pip faster-whisper
-~/.whisper-env/bin/python -c "import faster_whisper; print('ok')"
+python3 -m venv ~/.venvs/whisper
+~/.venvs/whisper/bin/pip install --upgrade pip faster-whisper
+~/.venvs/whisper/bin/python -c "import faster_whisper; print('ok')"
 ```
 ```powershell
 # Windows
-python -m venv $HOME\.whisper-env
-& $HOME\.whisper-env\Scripts\pip install --upgrade pip faster-whisper
-& $HOME\.whisper-env\Scripts\python -c "import faster_whisper; print('ok')"
+python -m venv $HOME\.venvs\whisper
+& $HOME\.venvs\whisper\Scripts\pip install --upgrade pip faster-whisper
+& $HOME\.venvs\whisper\Scripts\python -c "import faster_whisper; print('ok')"
 ```
 
 Use sempre esse Python para rodar `scripts/transcrever.py`. O modelo `large-v3-turbo` (cerca de 1,6 GB)

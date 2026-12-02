@@ -46,7 +46,7 @@ Roboto, Open Sans, Lato, Oswald, Nunito, Outfit e outras listadas em `marca.md`)
 
 ## O corte
 
-3. Transcreva com `scripts/transcrever.py` rodado pelo Python do ambiente do Whisper (`~/.whisper-env`;
+3. Transcreva com `scripts/transcrever.py` rodado pelo Python do ambiente do Whisper (`~/.venvs/whisper`;
    se a pessoa indicar outro caminho ou uma variável como `WHISPER_PY`, use o caminho literal, mesmo que a
    variável chegue vazia ao terminal), sempre em português do Brasil, modelo `large-v3-turbo`
    rodando na CPU (funciona em qualquer Mac ou Windows; `--gpu` só com placa NVIDIA). Se o modelo não
