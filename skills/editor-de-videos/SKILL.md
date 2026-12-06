@@ -26,7 +26,8 @@ Arquivos desta skill:
 | `referencias/aprendizados.md` | O que funcionou e o que deu errado em cada edição. Atualize ao fim de cada vídeo. |
 | `scripts/` | transcrever, planejar_corte, cortar, verificar_corte, montar_legenda, checar_pasta. |
 | `modelos/gsap.min.js` | Biblioteca de animação copiada para cada projeto de legenda (sem internet). |
-| `fontes/` | Baloo 2 e Caveat (Google Fonts, licença OFL), copiadas para `assets/fonts/` de cada projeto. |
+| `fontes/` | Baloo 2, Caveat e Nunito (Google Fonts, licença OFL), copiadas para `assets/fonts/` de cada projeto. |
+| `painel/` | Painel local opcional (Windows): `Abrir painel do editor.cmd` abre o editor em `http://127.0.0.1:4321`. Leia `painel/LEIA-ME.md`. |
 | `kit-de-marca/logo.webp` | Logo da marca, usado quando não há `kit-de-marca/` na pasta aberta. Nunca alterar. |
 
 Se `marca.md` ainda tiver os valores entre `< >`, pergunte uma única vez: as duas cores, qual é o fundo

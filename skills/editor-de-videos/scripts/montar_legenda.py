@@ -3,7 +3,7 @@ destacando a palavra que está sendo dita.
 
 Uso:
   python montar_legenda.py TRANSCRICAO_CORTADO.json VIDEO_CORTADO.mp4 PASTA_PROJETO --formato vertical|horizontal
-         [--marca CAMINHO/marca.md] [--logo kit-de-marca/logo.png] [--so-html]
+         [--marca CAMINHO/marca.md] [--logo kit-de-marca/logo.webp] [--so-html]
 
 Primeira rodada: gera PASTA_PROJETO/legenda.json (texto exibido por palavra, editável), copia o vídeo
 para assets/, copia a fonte para assets/fonts/ e escreve index.html.
@@ -90,7 +90,7 @@ def html_projeto(blocos, video_nome, duracao, fps, formato, marca, logo_nome):
     """Devolve (index_html, scene_html). O GSAP é carregado de assets/gsap.min.js (copiado da skill), sem internet."""
     W, H = FORMATOS[formato]
     pos = float(marca["posicao_legenda_vertical" if formato == "vertical" else "posicao_legenda_horizontal"])
-    tam_fonte = 64 if formato == "vertical" else 56
+    tam_fonte = 78 if formato == "vertical" else 56
     destaque = marca["cor_destaque"] or marca["cor_letra"]
     fonte = marca["fonte"]
     font_face = ""
@@ -106,6 +106,11 @@ def html_projeto(blocos, video_nome, duracao, fps, formato, marca, logo_nome):
         fim = min(proximo, bloco[-1]["fim"] + SEGURAR_FIM, duracao)
         dur = max(0.1, fim - ini)
         spans = []
+        entrada, saida = min(0.4, dur / 2), min(0.35, dur / 2)
+        sets.append(f'    tl.fromTo("#leg-bloco{b} .caixa", {{ opacity: 0, y: 12 }}, '
+                    f'{{ opacity: 1, y: 0, duration: {entrada:.3f}, ease: "sine.out" }}, {ini:.3f});')
+        sets.append(f'    tl.to("#leg-bloco{b} .caixa", {{ opacity: 0, duration: {saida:.3f}, ease: "sine.inOut" }}, '
+                    f'{fim - saida:.3f});')
         for k, p in enumerate(bloco):
             wid = f"leg-b{b}w{k}"
             spans.append(f'<span class="palavra" id="{wid}">{p["exibir"]}</span>')
@@ -115,13 +120,13 @@ def html_projeto(blocos, video_nome, duracao, fps, formato, marca, logo_nome):
             if k + 1 < len(bloco):
                 sets.append(f'    tl.set("#{wid}", {{ color: "{marca["cor_letra"]}", scale: 1 }}, {w_fim:.3f});')
         partes.append(f'    <div class="clip bloco" id="leg-bloco{b}" data-start="{ini:.3f}" data-duration="{dur:.3f}" '
-                      f'data-track-index="0"><span class="caixa">{" ".join(spans)}</span></div>')
+                      f'data-track-index="0" data-layout-allow-safe-zone><span class="caixa">{" ".join(spans)}</span></div>')
 
     logo_html = ""
     if logo_nome:
         logo_html = (f'      <img class="clip" id="logo" src="assets/{logo_nome}" data-start="0" '
-                     f'data-duration="{duracao:.3f}" data-track-index="2" '
-                     f'style="position:absolute; top:200px; right:56px; width:{int(W * 0.13)}px; height:auto; opacity:0.92;" alt="">\n')
+                     f'data-duration="{duracao:.3f}" data-track-index="2" data-layout-allow-safe-zone '
+                     f'style="position:absolute; left:{W - 110 - 50}px; top:{H - 110 - 80}px; width:110px; height:auto; opacity:0.92;" alt="">\n')
 
     index_html = f"""<!DOCTYPE html>
 <html lang="pt-BR">
@@ -157,9 +162,9 @@ def html_projeto(blocos, video_nome, duracao, fps, formato, marca, logo_nome):
     #root {{ position: absolute; inset: 0; overflow: visible; }}
     .bloco {{ position: absolute; left: 0; width: 100%; top: {pos}%; transform: translateY(-50%);
              text-align: center; overflow: visible; }}
-    .caixa {{ display: inline-block; max-width: {int(W * 0.84)}px; padding: 14px 28px; border-radius: 18px;
+    .caixa {{ display: inline-block; max-width: {int(W * 0.84)}px; padding: 14px 34px 20px; border-radius: 22px;
              background: {marca["cor_fundo"]}; color: {marca["cor_letra"]};
-             font-family: '{fonte}', sans-serif; font-weight: 700; font-size: {tam_fonte}px; line-height: 1.2;
+             font-family: '{fonte}', sans-serif; font-weight: 700; font-size: {tam_fonte}px; line-height: 1.15;
              text-align: center; letter-spacing: 0.01em; }}
     .palavra {{ display: inline-block; margin: 0 0.08em; will-change: transform, color; }}
   </style>
