@@ -1,0 +1,615 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Editor de vídeos · Artes Manuais Artesanais</title>
+<link rel="icon" href="logo.webp" />
+<style>
+  @font-face { font-family: "Baloo 2"; src: url("fonts/Baloo2-Variable.ttf") format("truetype"); font-weight: 400 800; font-display: swap; }
+  @font-face { font-family: "Nunito"; src: url("fonts/Nunito-Variable.ttf") format("truetype"); font-weight: 200 1000; font-display: swap; }
+  @font-face { font-family: "Caveat"; src: url("fonts/Caveat-Variable.ttf") format("truetype"); font-weight: 400 700; font-display: swap; }
+
+  :root {
+    --indigo: #2a0ba8;
+    --girassol: #fcd71a;
+    --raios: #ffe352;
+    --hibisco: #7120ba;
+    --aquarela: #aed4f3;
+    --creme: #fbf5e8;
+    --tinta: #1d0a6e;
+    --raio-cantos: 22px;
+    --titulo: "Baloo 2", system-ui, sans-serif;
+    --texto: "Nunito", system-ui, sans-serif;
+    --mao: "Caveat", cursive;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; min-height: 100%; }
+  body {
+    font-family: var(--texto);
+    font-size: 17px;
+    line-height: 1.5;
+    color: var(--indigo);
+    background-color: var(--girassol);
+    /* raios de sol suaves sobre o girassol (guia da marca) */
+    background-image: repeating-conic-gradient(from 0deg at 50% -10%, var(--raios) 0deg 6deg, var(--girassol) 6deg 12deg);
+    background-attachment: fixed;
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+  }
+  button, input, textarea { font: inherit; color: inherit; }
+  :focus-visible { outline: 3px solid var(--hibisco); outline-offset: 3px; border-radius: 8px; }
+
+  /* ---------- topo ---------- */
+  .topo {
+    display: flex; align-items: center; gap: 18px;
+    padding: 22px clamp(18px, 4vw, 48px) 8px;
+    max-width: 1280px; width: 100%; margin: 0 auto;
+  }
+  .topo img { width: 72px; height: 72px; border-radius: 14px; }
+  .topo h1 { font-family: var(--titulo); font-weight: 800; font-size: clamp(30px, 4vw, 44px); line-height: 1; margin: 0; }
+  .topo .mao { font-family: var(--mao); font-weight: 700; font-size: 24px; color: var(--hibisco); margin: 2px 0 0; }
+  .topo .voltar {
+    margin-left: auto; background: var(--creme); border: 2px solid var(--indigo); border-radius: 999px;
+    padding: 8px 18px; font-weight: 700; cursor: pointer;
+  }
+  .topo .voltar:hover { background: #fff; }
+
+  /* ---------- etapas ---------- */
+  .etapas {
+    list-style: none; display: flex; flex-wrap: wrap; gap: 6px 22px;
+    margin: 10px auto 0; padding: 0 clamp(18px, 4vw, 48px);
+    max-width: 1280px; width: 100%;
+    font-weight: 700; font-size: 15px;
+  }
+  .etapas li { display: flex; align-items: center; gap: 8px; opacity: .5; }
+  .etapas li span {
+    display: grid; place-items: center; width: 32px; height: 32px; border-radius: 50%;
+    border: 2px solid var(--indigo); font-size: 13px;
+  }
+  .etapas li.feita { opacity: .8; }
+  .etapas li.feita span { background: var(--indigo); color: var(--girassol); }
+  .etapas li.atual { opacity: 1; }
+  .etapas li.atual span { background: var(--hibisco); border-color: var(--hibisco); color: var(--creme); }
+
+  main { flex: 1; width: 100%; max-width: 1280px; margin: 0 auto; padding: 22px clamp(18px, 4vw, 48px) 40px; }
+
+  /* ---------- início ---------- */
+  .soltar {
+    display: grid; place-items: center; text-align: center; gap: 10px;
+    min-height: 340px; padding: 40px 24px;
+    background: var(--creme); border: 3px dashed var(--indigo); border-radius: var(--raio-cantos);
+    cursor: pointer; transition: background .15s, transform .15s;
+  }
+  .soltar.por-cima { background: #fff; transform: scale(1.01); border-style: solid; }
+  .soltar h2 { font-family: var(--titulo); font-weight: 800; font-size: clamp(30px, 4.4vw, 52px); line-height: 1.05; margin: 0; }
+  .soltar p { margin: 0; max-width: 46ch; }
+  .soltar .mao { font-family: var(--mao); font-size: 26px; color: var(--hibisco); font-weight: 700; }
+  .botao {
+    display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+    background: var(--indigo); color: var(--creme); border: 0; border-radius: 999px;
+    padding: 13px 26px; font-weight: 800; font-size: 17px; cursor: pointer;
+  }
+  .botao:hover { background: var(--tinta); }
+  .botao[disabled] { opacity: .5; cursor: wait; }
+  .botao.claro { background: var(--creme); color: var(--indigo); border: 2px solid var(--indigo); }
+  .botao.claro:hover { background: #fff; }
+  .botao.sol { background: var(--girassol); color: var(--indigo); box-shadow: inset 0 0 0 2px var(--indigo); }
+
+  .barra-envio { height: 14px; background: #fff; border: 2px solid var(--indigo); border-radius: 999px; overflow: hidden; width: min(420px, 80%); }
+  .barra-envio i { display: block; height: 100%; width: 0; background: var(--hibisco); transition: width .2s; }
+
+  .recentes { margin-top: 34px; }
+  .recentes h2 { font-family: var(--titulo); font-weight: 800; font-size: 28px; margin: 0 0 10px; }
+  .recentes ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+  .recentes button {
+    width: 100%; display: flex; align-items: center; gap: 14px; text-align: left;
+    background: var(--creme); border: 0; border-radius: 14px; padding: 12px 16px; cursor: pointer;
+  }
+  .recentes button:hover { background: #fff; }
+  .recentes .nome { font-weight: 800; flex: 1; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .recentes .quando { font-size: 15px; opacity: .75; }
+  .selo { font-size: 14px; font-weight: 800; padding: 6px 14px; border-radius: 999px; background: var(--aquarela); white-space: nowrap; }
+  .selo.pronto { background: var(--indigo); color: var(--girassol); }
+  .selo.espera { background: var(--hibisco); color: var(--creme); }
+  .vazio { font-family: var(--mao); font-size: 24px; color: var(--hibisco); font-weight: 700; }
+
+  /* ---------- área de trabalho ---------- */
+  .trabalho { display: grid; grid-template-columns: minmax(260px, 400px) 1fr; gap: clamp(20px, 3vw, 40px); align-items: start; }
+  .mesa { position: sticky; top: 16px; }
+  .moldura {
+    background: var(--creme); padding: 10px; border-radius: var(--raio-cantos);
+    box-shadow: 0 14px 0 -6px rgba(42, 11, 168, .18);
+  }
+  .moldura .tela {
+    aspect-ratio: 9 / 16; width: 100%; max-height: 72vh; margin: 0 auto;
+    background: var(--indigo); border-radius: 14px; overflow: hidden; display: grid; place-items: center;
+  }
+  .moldura video, .moldura img { width: 100%; height: 100%; object-fit: contain; display: block; background: #000; }
+  .mesa .legenda-mesa { font-family: var(--mao); font-weight: 700; font-size: 25px; color: var(--hibisco); text-align: center; margin: 10px 0 0; }
+  .mesa .acoes-mesa { display: flex; justify-content: center; gap: 8px; margin-top: 8px; flex-wrap: wrap; }
+  .link { background: none; border: 0; padding: 4px 6px; font-weight: 800; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
+
+  .painel { background: var(--creme); border-radius: var(--raio-cantos); padding: 28px; }
+  .painel h2 { font-family: var(--titulo); font-weight: 800; font-size: clamp(26px, 3vw, 34px); line-height: 1.1; margin: 0 0 4px; }
+  .painel .sub { margin: 0 0 22px; color: var(--hibisco); font-weight: 700; }
+
+  /* perguntas */
+  fieldset { border: 0; padding: 0; margin: 0 0 24px; }
+  legend { font-family: var(--titulo); font-weight: 700; font-size: 22px; margin-bottom: 10px; padding: 0; }
+  .opcoes { display: flex; flex-wrap: wrap; gap: 10px; }
+  .opcoes label { position: relative; cursor: pointer; }
+  .opcoes input { position: absolute; opacity: 0; inset: 0; }
+  .opcoes span {
+    display: block; padding: 10px 20px; border-radius: 999px; border: 2px solid var(--indigo);
+    font-weight: 800; background: #fff;
+  }
+  .opcoes input:checked + span { background: var(--indigo); color: var(--girassol); }
+  .opcoes input:focus-visible + span { outline: 3px solid var(--hibisco); outline-offset: 3px; }
+  .dica { font-size: 15px; margin: 8px 0 0; opacity: .8; }
+  .campo {
+    width: 100%; border: 2px solid var(--indigo); border-radius: 14px; padding: 12px 14px; background: #fff;
+    resize: vertical; min-height: 52px;
+  }
+
+  /* conversa */
+  .conversa { display: grid; gap: 14px; margin-bottom: 18px; }
+  .msg { max-width: 68ch; }
+  .msg .quem { font-family: var(--mao); font-weight: 700; font-size: 21px; color: var(--hibisco); line-height: 1; margin-bottom: 2px; }
+  .msg .balao { background: #fff; border-radius: 4px 18px 18px 18px; padding: 14px 18px; }
+  .msg.voce { justify-self: end; }
+  .msg.voce .quem { text-align: right; }
+  .msg.voce .balao { background: var(--indigo); color: var(--creme); border-radius: 18px 4px 18px 18px; }
+  .balao p { margin: 0 0 .6em; } .balao p:last-child { margin-bottom: 0; }
+  .balao h3, .balao h4 { font-family: var(--titulo); font-weight: 800; font-size: 20px; margin: .8em 0 .2em; line-height: 1.2; }
+  .balao h3:first-child, .balao h4:first-child { margin-top: 0; }
+  .balao ul, .balao ol { margin: .2em 0 .7em; padding-left: 1.3em; }
+  .balao code { background: var(--creme); border-radius: 6px; padding: 3px 8px; font-size: .92em; word-break: break-all; }
+  .balao blockquote { margin: .4em 0; padding: 4px 14px; border-left: 4px solid var(--girassol); background: var(--creme); border-radius: 0 10px 10px 0; }
+  .miniaturas { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 10px; }
+  .miniaturas button { padding: 0; border: 3px solid var(--creme); border-radius: 10px; overflow: hidden; cursor: zoom-in; background: #000; }
+  .miniaturas img { display: block; height: 120px; width: auto; }
+
+  .trabalhando { display: flex; align-items: center; gap: 14px; padding: 14px 18px; background: var(--aquarela); border-radius: 16px; }
+  .sol {
+    width: 34px; height: 34px; flex: none; border-radius: 50%;
+    background: radial-gradient(circle, var(--girassol) 0 42%, transparent 43%),
+      repeating-conic-gradient(var(--girassol) 0 12deg, transparent 12deg 30deg);
+    animation: girar 4s linear infinite;
+  }
+  @keyframes girar { to { transform: rotate(360deg); } }
+  @media (prefers-reduced-motion: reduce) { .sol { animation: none; } }
+  .trabalhando strong { display: block; }
+  .trabalhando small { display: block; font-size: 15px; opacity: .85; }
+  .trabalhando .link { margin-left: auto; }
+
+  .responder { border-top: 2px dashed rgba(42, 11, 168, .25); padding-top: 18px; display: grid; gap: 12px; }
+  .responder .pergunta-acao { font-family: var(--titulo); font-weight: 700; font-size: 21px; margin: 0; }
+  .responder .linha { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; }
+  .responder form { display: flex; gap: 10px; align-items: flex-end; }
+  .responder form .campo { flex: 1; }
+  .erro { background: #fff; border: 2px solid var(--hibisco); border-radius: 14px; padding: 12px 16px; }
+  .erro strong { color: var(--hibisco); }
+
+  /* ---------- rodapé fixo da marca ---------- */
+  footer { background: var(--indigo); color: #fff; }
+  footer div {
+    max-width: 1280px; margin: 0 auto; padding: 14px clamp(18px, 4vw, 48px);
+    display: flex; gap: 6px 24px; flex-wrap: wrap; align-items: center; font-size: 15px;
+  }
+  footer b { color: var(--girassol); }
+
+  [hidden] { display: none !important; }
+  .so-leitor { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+
+  @media (max-width: 860px) {
+    .trabalho { grid-template-columns: 1fr; }
+    .painel { padding: 20px; }
+    .mesa { position: static; max-width: 340px; margin: 0 auto; width: 100%; }
+    .responder form { flex-direction: column; align-items: stretch; }
+  }
+</style>
+</head>
+<body>
+  <header class="topo">
+    <img src="logo.webp" alt="Artes Manuais Artesanais" />
+    <div>
+      <h1>Editor de vídeos</h1>
+      <p class="mao">feito à mão, cortado com cuidado</p>
+    </div>
+    <button class="voltar" id="voltar" hidden>Ver todos os vídeos</button>
+  </header>
+
+  <ol class="etapas" id="etapas" hidden aria-label="Etapas da edição">
+    <li data-e="1"><span>1</span>Vídeo</li>
+    <li data-e="2"><span>2</span>Perguntas</li>
+    <li data-e="3"><span>3</span>Roteiro</li>
+    <li data-e="4"><span>4</span>Prévia</li>
+    <li data-e="5"><span>5</span>Entrega</li>
+  </ol>
+
+  <main>
+    <!-- INÍCIO -->
+    <section id="tela-inicio">
+      <label class="soltar" id="soltar" tabindex="0">
+        <input type="file" id="arquivo" accept="video/*" class="so-leitor" />
+        <h2>Arraste o vídeo bruto aqui</h2>
+        <p>Ou clique para escolher no computador. Eu faço uma cópia: o seu arquivo original não é alterado.</p>
+        <span class="mao" id="soltar-nota">vídeos do celular, em pé ou deitados</span>
+        <div class="barra-envio" id="barra" hidden><i></i></div>
+      </label>
+
+      <div class="recentes">
+        <h2>Vídeos recentes</h2>
+        <ul id="lista"></ul>
+        <p class="vazio" id="lista-vazia" hidden>Nenhum vídeo ainda. O primeiro vai aparecer aqui.</p>
+      </div>
+    </section>
+
+    <!-- TRABALHO -->
+    <section id="tela-trabalho" class="trabalho" hidden>
+      <aside class="mesa">
+        <div class="moldura"><div class="tela" id="tela"></div></div>
+        <p class="legenda-mesa" id="legenda-mesa">o vídeo original</p>
+        <div class="acoes-mesa">
+          <button class="link" id="ver-original" hidden>Ver o original</button>
+          <button class="link" id="abrir-pasta">Abrir a pasta do vídeo</button>
+        </div>
+      </aside>
+
+      <div class="painel">
+        <!-- perguntas -->
+        <form id="perguntas" hidden>
+          <h2>Antes de editar</h2>
+          <p class="sub">Três respostas rápidas e eu começo.</p>
+
+          <fieldset>
+            <legend>Onde o vídeo será publicado?</legend>
+            <div class="opcoes">
+              <label><input type="radio" name="plataforma" value="Instagram" checked /><span>Instagram</span></label>
+              <label><input type="radio" name="plataforma" value="TikTok" /><span>TikTok</span></label>
+              <label><input type="radio" name="plataforma" value="YouTube" /><span>YouTube</span></label>
+            </div>
+            <p class="dica">Instagram e TikTok saem em pé (1080×1920). YouTube sai deitado (1920×1080).</p>
+          </fieldset>
+
+          <fieldset>
+            <legend><label for="objetivo">O que você quer que a pessoa faça no final?</label></legend>
+            <textarea class="campo" id="objetivo" rows="2" placeholder="Ex.: pedir pelo WhatsApp, seguir o perfil, comentar a palavra ARGILA"></textarea>
+            <p class="dica">Eu confiro se a sua última frase no vídeo combina com isso. Não invento outra chamada.</p>
+          </fieldset>
+
+          <fieldset>
+            <legend>Legendas?</legend>
+            <div class="opcoes">
+              <label><input type="radio" name="legendas" value="sim" checked /><span>Com legendas</span></label>
+              <label><input type="radio" name="legendas" value="nao" /><span>Só o corte limpo</span></label>
+            </div>
+          </fieldset>
+
+          <fieldset>
+            <legend><label for="observacoes">Algo mais que eu deva saber?</label></legend>
+            <textarea class="campo" id="observacoes" rows="2" placeholder="Opcional. Ex.: nomes que aparecem no vídeo, a palavra que peço para comentarem"></textarea>
+          </fieldset>
+
+          <button class="botao" type="submit" id="comecar">Começar a edição</button>
+        </form>
+
+        <!-- conversa -->
+        <div id="area-conversa" hidden>
+          <div class="conversa" id="conversa" aria-live="polite"></div>
+
+          <div class="trabalhando" id="trabalhando" hidden>
+            <div class="sol" aria-hidden="true"></div>
+            <div>
+              <strong>O editor está trabalhando</strong>
+              <small id="status">Começando…</small>
+            </div>
+            <button class="link" id="parar">Parar</button>
+          </div>
+
+          <div class="erro" id="erro" hidden></div>
+
+          <div class="responder" id="responder" hidden>
+            <p class="pergunta-acao" id="pergunta-acao"></p>
+            <div class="linha" id="botoes"></div>
+            <form id="form-resposta">
+              <label for="resposta" class="so-leitor">Sua resposta</label>
+              <textarea class="campo" id="resposta" rows="2" placeholder="Ou escreva um ajuste para o editor"></textarea>
+              <button class="botao claro" type="submit">Enviar</button>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div>
+      <span>Painel local: abre só neste computador, e os vídeos não saem dele.</span>
+      <span>Os vídeos ficam em <b>%USERPROFILE%\Videos-editados</b></span>
+    </div>
+  </footer>
+
+<script>
+const $ = (s) => document.querySelector(s);
+let projeto = null;   // dados do projeto aberto
+let fonte = null;     // conexão de eventos ao vivo
+let mesaFixa = null;  // o que a pessoa escolheu ver na mesa
+
+const ACOES = {
+  roteiro: { pergunta: "O roteiro está certo?", botoes: [["Pode cortar", "Pode cortar."]], dica: "Ou escreva o que mudar no roteiro" },
+  previa:  { pergunta: "A legenda ficou boa nesse quadro?", botoes: [["Pode exportar", "Pode exportar."]], dica: "Ou escreva o que ajustar antes de exportar" },
+  limpeza: { pergunta: "O que pode ir para a lixeira?", botoes: [["Pode mandar tudo da lista", "Pode mandar todos os arquivos da lista para a lixeira."], ["Não apagar nada", "Não apague nada por enquanto."]], dica: "Ou diga quais arquivos podem sair" },
+  resposta:{ pergunta: "Sua vez", botoes: [], dica: "Escreva a sua resposta para o editor" },
+};
+
+// ---------- utilidades ----------
+const esc = (s) => s.replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+const arquivoUrl = (p) => "/arquivo?p=" + encodeURIComponent(p);
+const ehVideo = (p) => /\.(mp4|mov|m4v|webm|mkv)$/i.test(p);
+function quando(iso) {
+  if (!iso) return "";
+  const d = new Date(iso);
+  return d.toLocaleDateString("pt-BR", { day: "2-digit", month: "short" }) + ", " + d.toLocaleTimeString("pt-BR", { hour: "2-digit", minute: "2-digit" });
+}
+async function api(rota, corpo) {
+  const r = await fetch(rota, corpo ? { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(corpo) } : undefined);
+  const d = await r.json().catch(() => ({}));
+  if (!r.ok) throw new Error(d.erro || "Algo deu errado.");
+  return d;
+}
+
+// markdown simples: títulos, listas, negrito, itálico, código, citações
+function md(texto) {
+  const linhas = esc(texto).split(/\r?\n/);
+  let html = "", lista = null, para = [];
+  const inline = (s) => s
+    .replace(/`([^`]+)`/g, "<code>$1</code>")
+    .replace(/\*\*([^*]+)\*\*/g, "<strong>$1</strong>")
+    .replace(/(^|[\s(])\*([^*\s][^*]*)\*/g, "$1<em>$2</em>");
+  const fecharPara = () => { if (para.length) { html += "<p>" + inline(para.join("<br>")) + "</p>"; para = []; } };
+  const fecharLista = () => { if (lista) { html += `</${lista}>`; lista = null; } };
+  for (const l of linhas) {
+    let m;
+    if (!l.trim()) { fecharPara(); fecharLista(); continue; }
+    if ((m = l.match(/^#{1,6}\s+(.*)/))) { fecharPara(); fecharLista(); html += "<h3>" + inline(m[1]) + "</h3>"; continue; }
+    if ((m = l.match(/^\s*[-*•]\s+(.*)/))) { fecharPara(); if (lista !== "ul") { fecharLista(); html += "<ul>"; lista = "ul"; } html += "<li>" + inline(m[1]) + "</li>"; continue; }
+    if ((m = l.match(/^\s*\d+[.)]\s+(.*)/))) { fecharPara(); if (lista !== "ol") { fecharLista(); html += "<ol>"; lista = "ol"; } html += "<li>" + inline(m[1]) + "</li>"; continue; }
+    if ((m = l.match(/^&gt;\s?(.*)/))) { fecharPara(); fecharLista(); html += "<blockquote>" + inline(m[1]) + "</blockquote>"; continue; }
+    if (/^(-{3,}|\|[-:| ]+\|)$/.test(l.trim())) continue;
+    fecharLista(); para.push(l.replace(/^\|\s*|\s*\|$/g, "").replace(/\s*\|\s*/g, " · "));
+  }
+  fecharPara(); fecharLista();
+  return html;
+}
+
+// ---------- telas ----------
+function mostrarInicio() {
+  projeto = null; fonte?.close(); fonte = null;
+  history.replaceState(null, "", "/");
+  $("#tela-inicio").hidden = false; $("#tela-trabalho").hidden = true;
+  $("#etapas").hidden = true; $("#voltar").hidden = true;
+  carregarLista();
+}
+
+async function carregarLista() {
+  const itens = await api("/api/projetos").catch(() => []);
+  const ul = $("#lista"); ul.innerHTML = "";
+  $("#lista-vazia").hidden = itens.length > 0;
+  for (const p of itens) {
+    const [rotulo, classe] =
+      p.videoFinal ? ["Pronto", "pronto"] :
+      p.estado === "trabalhando" ? ["Editando", ""] :
+      p.estado === "aguardando" || p.estado === "pronto" ? ["Esperando você", "espera"] :
+      p.estado === "perguntas" ? ["Faltam as perguntas", "espera"] :
+      p.estado === "erro" ? ["Parou com erro", "espera"] : ["Parado", ""];
+    const li = document.createElement("li");
+    li.innerHTML = `<button><span class="nome">${esc(p.nome)}</span><span class="quando">${quando(p.atualizado)}</span><span class="selo ${classe}">${rotulo}</span></button>`;
+    li.querySelector("button").onclick = () => abrirProjeto(p.id);
+    ul.appendChild(li);
+  }
+}
+
+async function abrirProjeto(id) {
+  projeto = await api("/api/projeto?id=" + encodeURIComponent(id));
+  history.replaceState(null, "", "/?v=" + encodeURIComponent(id));
+  mesaFixa = null;
+  $("#tela-inicio").hidden = true; $("#tela-trabalho").hidden = false;
+  $("#etapas").hidden = false; $("#voltar").hidden = false;
+  conectarEventos(id);
+  desenhar();
+}
+
+function conectarEventos(id) {
+  fonte?.close();
+  fonte = new EventSource("/api/eventos?id=" + encodeURIComponent(id));
+  fonte.onmessage = (e) => {
+    const ev = JSON.parse(e.data);
+    if (!projeto || projeto.id !== id) return;
+    if (ev.tipo === "mensagem") {
+      projeto.conversa.push(ev.mensagem);
+      if (ev.mensagem.videoFinal) projeto.videoFinal = ev.mensagem.videoFinal;
+      if (ev.mensagem.mostrar?.length) projeto.ultimaImagem = ev.mensagem.mostrar.at(-1);
+      mesaFixa = null;
+    } else if (ev.tipo === "previa") {
+      projeto.previaOriginal = ev.previaOriginal;
+    } else if (ev.tipo === "status") {
+      projeto.status = ev.status;
+    } else if (ev.tipo === "estado") {
+      Object.assign(projeto, { estado: ev.estado });
+      if ("aguardando" in ev) projeto.aguardando = ev.aguardando;
+      if ("erro" in ev) projeto.erro = ev.erro;
+      if (ev.videoFinal) projeto.videoFinal = ev.videoFinal;
+      if (ev.ultimaImagem) projeto.ultimaImagem = ev.ultimaImagem;
+      if (ev.estado !== "trabalhando") carregarLista();
+    }
+    desenhar();
+  };
+}
+
+function etapaAtual(p) {
+  if (p.videoFinal) return 5;
+  if (p.aguardando === "previa") return 4;
+  if (p.aguardando === "limpeza") return 5;
+  if (p.estado === "perguntas") return 2;
+  const passouRoteiro = p.conversa.some((m) => m.de === "voce" && /pode cortar/i.test(m.texto));
+  return passouRoteiro ? 4 : 3;
+}
+
+function desenharMesa(p) {
+  const tela = $("#tela");
+  let alvo, rotulo;
+  if (mesaFixa) { alvo = mesaFixa.caminho; rotulo = mesaFixa.rotulo; }
+  else if (p.videoFinal) { alvo = p.videoFinal; rotulo = "o vídeo pronto"; }
+  else if (p.ultimaImagem) { alvo = p.ultimaImagem; rotulo = ehVideo(p.ultimaImagem) ? "o vídeo cortado" : "a prévia do quadro"; }
+  else { alvo = p.previaOriginal || (p.pasta + "\\" + p.original); rotulo = "o vídeo original"; }
+  if (tela.dataset.alvo !== alvo) {
+    tela.dataset.alvo = alvo;
+    tela.innerHTML = ehVideo(alvo)
+      ? `<video src="${arquivoUrl(alvo)}" controls playsinline preload="metadata"></video>`
+      : `<img src="${arquivoUrl(alvo)}" alt="${esc(rotulo)}" />`;
+  }
+  $("#legenda-mesa").textContent = rotulo;
+  $("#ver-original").hidden = rotulo === "o vídeo original";
+}
+
+function desenhar() {
+  const p = projeto; if (!p) return;
+  const e = etapaAtual(p);
+  document.querySelectorAll("#etapas li").forEach((li) => {
+    const n = +li.dataset.e;
+    li.className = n < e ? "feita" : n === e ? "atual" : "";
+    li.toggleAttribute("aria-current", n === e);
+  });
+  desenharMesa(p);
+
+  const perguntas = p.estado === "perguntas";
+  $("#perguntas").hidden = !perguntas;
+  $("#area-conversa").hidden = perguntas;
+  if (perguntas) return;
+
+  // conversa
+  const box = $("#conversa");
+  box.innerHTML = "";
+  for (const m of p.conversa) {
+    if (!m.texto && !(m.mostrar?.length)) continue;
+    const div = document.createElement("div");
+    div.className = "msg " + (m.de === "voce" ? "voce" : "editor");
+    div.innerHTML = `<div class="quem">${m.de === "voce" ? "você" : "editor"}</div><div class="balao">${md(m.texto || "")}</div>`;
+    const imgs = (m.mostrar || []).concat(m.videoFinal ? [m.videoFinal] : []);
+    if (imgs.length) {
+      const mini = document.createElement("div"); mini.className = "miniaturas";
+      for (const c of imgs) {
+        const b = document.createElement("button");
+        b.title = "Ver na mesa";
+        b.innerHTML = ehVideo(c) ? `<span class="botao sol" style="height:120px;border-radius:0">Ver o vídeo</span>` : `<img src="${arquivoUrl(c)}" alt="Quadro mostrado pelo editor" loading="lazy" />`;
+        b.onclick = () => { mesaFixa = { caminho: c, rotulo: ehVideo(c) ? (c === p.videoFinal ? "o vídeo pronto" : "o vídeo") : "a imagem escolhida" }; desenharMesa(p); window.scrollTo({ top: 0, behavior: "smooth" }); };
+        mini.appendChild(b);
+      }
+      div.querySelector(".balao").appendChild(mini);
+    }
+    box.appendChild(div);
+  }
+
+  const trabalhando = p.estado === "trabalhando";
+  $("#trabalhando").hidden = !trabalhando;
+  $("#status").textContent = p.status || "Começando…";
+
+  const erro = $("#erro");
+  erro.hidden = !(p.estado === "erro" || p.estado === "parado");
+  if (p.estado === "erro") erro.innerHTML = `<strong>O editor parou.</strong> ${esc(p.erro || "")}`;
+  if (p.estado === "parado") erro.innerHTML = `<strong>A edição foi interrompida</strong> (o painel foi fechado ou você apertou Parar). Use “Continuar de onde parou”.`;
+
+  const resp = $("#responder");
+  resp.hidden = trabalhando;
+  if (!trabalhando) {
+    const tipo = (p.estado === "erro" || p.estado === "parado") ? null : (p.aguardando || "resposta");
+    const a = tipo ? ACOES[tipo] || ACOES.resposta : { pergunta: "Quer tentar de novo?", botoes: [["Continuar de onde parou", "Continue de onde parou."]], dica: "Ou escreva outra instrução" };
+    $("#pergunta-acao").textContent = a.pergunta;
+    $("#resposta").placeholder = a.dica;
+    const bx = $("#botoes"); bx.innerHTML = "";
+    a.botoes.forEach(([rot, texto], i) => {
+      const b = document.createElement("button");
+      b.className = "botao" + (i ? " claro" : "");
+      b.textContent = rot;
+      b.onclick = () => responder(texto);
+      bx.appendChild(b);
+    });
+  }
+}
+
+async function responder(texto) {
+  if (!texto.trim()) return;
+  try {
+    projeto.estado = "trabalhando"; projeto.status = "Enviando…"; desenhar();
+    await api("/api/responder", { id: projeto.id, texto });
+    $("#resposta").value = "";
+  } catch (e) { projeto.estado = "erro"; projeto.erro = e.message; desenhar(); }
+}
+
+// ---------- envio do vídeo ----------
+function enviar(arquivo) {
+  if (!arquivo) return;
+  if (!/^video\//.test(arquivo.type) && !/\.(mp4|mov|m4v|mkv|webm|avi|3gp)$/i.test(arquivo.name)) {
+    $("#soltar-nota").textContent = "Esse arquivo não é um vídeo. Tente um .mp4 ou .mov.";
+    return;
+  }
+  const barra = $("#barra"); barra.hidden = false;
+  $("#soltar-nota").textContent = `Copiando “${arquivo.name}”…`;
+  const xhr = new XMLHttpRequest();
+  xhr.open("POST", "/api/enviar");
+  xhr.setRequestHeader("x-nome", encodeURIComponent(arquivo.name));
+  xhr.upload.onprogress = (e) => { if (e.lengthComputable) barra.firstElementChild.style.width = (100 * e.loaded / e.total) + "%"; };
+  xhr.onload = () => {
+    barra.hidden = true; barra.firstElementChild.style.width = "0";
+    const d = JSON.parse(xhr.responseText || "{}");
+    if (xhr.status !== 200) { $("#soltar-nota").textContent = d.erro || "Não consegui copiar o vídeo."; return; }
+    $("#soltar-nota").textContent = "vídeos do celular, em pé ou deitados";
+    abrirProjeto(d.id);
+  };
+  xhr.onerror = () => { barra.hidden = true; $("#soltar-nota").textContent = "Não consegui copiar o vídeo. O painel está aberto?"; };
+  xhr.send(arquivo);
+}
+
+const zona = $("#soltar");
+["dragenter", "dragover"].forEach((t) => zona.addEventListener(t, (e) => { e.preventDefault(); zona.classList.add("por-cima"); }));
+["dragleave", "drop"].forEach((t) => zona.addEventListener(t, (e) => { e.preventDefault(); zona.classList.remove("por-cima"); }));
+zona.addEventListener("drop", (e) => enviar(e.dataTransfer.files[0]));
+zona.addEventListener("keydown", (e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); $("#arquivo").click(); } });
+$("#arquivo").addEventListener("change", (e) => enviar(e.target.files[0]));
+// evita que soltar fora da área abra o vídeo no navegador
+window.addEventListener("dragover", (e) => e.preventDefault());
+window.addEventListener("drop", (e) => e.preventDefault());
+
+$("#perguntas").addEventListener("submit", async (e) => {
+  e.preventDefault();
+  const f = new FormData(e.target);
+  const b = $("#comecar"); b.disabled = true; b.textContent = "Começando…";
+  try {
+    await api("/api/iniciar", {
+      id: projeto.id,
+      plataforma: f.get("plataforma"),
+      objetivo: $("#objetivo").value.trim(),
+      legendas: f.get("legendas") === "sim",
+      observacoes: $("#observacoes").value.trim(),
+    });
+    projeto = await api("/api/projeto?id=" + encodeURIComponent(projeto.id));
+    desenhar();
+  } catch (err) { alert(err.message); }
+  b.disabled = false; b.textContent = "Começar a edição";
+});
+
+$("#form-resposta").addEventListener("submit", (e) => { e.preventDefault(); responder($("#resposta").value); });
+$("#resposta").addEventListener("keydown", (e) => { if (e.key === "Enter" && (e.ctrlKey || e.metaKey)) responder($("#resposta").value); });
+$("#parar").onclick = () => api("/api/parar", { id: projeto.id });
+$("#voltar").onclick = mostrarInicio;
+$("#ver-original").onclick = () => { mesaFixa = { caminho: projeto.previaOriginal || (projeto.pasta + "\\" + projeto.original), rotulo: "o vídeo original" }; desenharMesa(projeto); };
+$("#abrir-pasta").onclick = () => api("/api/abrir-pasta", { id: projeto.id });
+
+const inicial = new URLSearchParams(location.search).get("v");
+if (inicial) abrirProjeto(inicial).catch(mostrarInicio); else mostrarInicio();
+</script>
+</body>
+</html>
