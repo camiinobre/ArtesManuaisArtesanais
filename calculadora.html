@@ -64,7 +64,6 @@ button{cursor:pointer;border:0;border-radius:10px;min-height:42px;padding:8px 14
 .btn{background:var(--indigo);color:#fff}
 .btn.claro{background:#fff;color:var(--indigo);border:1.5px solid var(--indigo)}
 .btn.perigo{background:#fff;color:var(--ruim);border:1.5px solid var(--ruim)}
-a.btn{display:inline-flex;align-items:center;justify-content:center;min-height:42px;padding:8px 14px;border-radius:10px;font-weight:800;text-decoration:none;align-self:flex-start}
 
 .prod{background:var(--papel);border:1px solid var(--linha);border-radius:16px;padding:12px;display:flex;flex-direction:column;gap:10px}
 .prod header{display:flex;gap:8px;align-items:center}
@@ -126,7 +125,6 @@ footer b{color:var(--girassol)}
   <a href="#produtos" data-v="produtos">Produtos</a>
   <a href="#conta" data-v="conta">Conta rápida</a>
   <a href="#taxas" data-v="taxas">Taxas e custos</a>
-  <a href="#editor" data-v="editor">Editor</a>
 </div></nav>
 
 <main class="wrap">
@@ -172,14 +170,6 @@ footer b{color:var(--girassol)}
     </ul>
   </div>
   <div class="acoes"><button class="btn perigo" id="reset" type="button">Restaurar valores originais</button></div>
-</section>
-<section class="view" id="view-editor">
-  <div class="bloco">
-    <h2>Editor de vídeos</h2>
-    <p class="sub">O editor roda só no computador onde ele foi instalado, não aqui no site. Primeiro abra o painel: dê dois cliques em <b>Abrir painel do editor.cmd</b> (pasta <b>painel-editor</b>) e deixe a janela preta aberta. Depois use o botão abaixo.</p>
-    <a class="btn" href="http://127.0.0.1:4321" target="_blank" rel="noopener">Abrir o editor</a>
-    <p class="nota">Se a página não abrir, o painel está desligado ou você está em outro aparelho, como o celular.</p>
-  </div>
 </section>
 </main>
 <footer><div class="wrap">Artes Manuais Artesanais · o que você altera fica salvo <b>neste aparelho</b>.</div></footer>
@@ -505,7 +495,7 @@ document.addEventListener('click',e=>{
   }
 });
 function rota(){
-  const v=['produtos','conta','taxas','editor'].includes(location.hash.slice(1))?location.hash.slice(1):'produtos';
+  const v=['produtos','conta','taxas'].includes(location.hash.slice(1))?location.hash.slice(1):'produtos';
   document.querySelectorAll('section.view').forEach(s=>s.classList.toggle('on',s.id==='view-'+v));
   document.querySelectorAll('nav a').forEach(a=>{if(a.dataset.v===v)a.setAttribute('aria-current','page'); else a.removeAttribute('aria-current');});
 }
