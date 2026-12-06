@@ -93,6 +93,8 @@ main{display:grid;grid-template-columns:minmax(0,1fr) 360px;gap:28px;align-items
 .enviar{display:flex;align-items:center;justify-content:center;gap:8px;text-decoration:none;font-weight:800;font-size:16px;border-radius:12px;padding:12px;background:var(--indigo);color:var(--papel)}
 .enviar[aria-disabled="true"]{opacity:.4;pointer-events:none}
 .sec{font:inherit;font-weight:700;background:transparent;border:0;color:var(--indigo);text-decoration:underline;cursor:pointer;padding:2px}
+/* ícones: Material Symbols Rounded (Google), licença Apache 2.0 em LICENCA-material-symbols.txt */
+.ico{width:20px;height:20px;vertical-align:-4px;margin-right:6px;fill:currentColor}
 .rodape{font-size:13px;color:var(--suave);text-align:center}
 .rodape b{color:var(--tinta);user-select:all}
 .toast{font-size:13px;color:var(--ok);text-align:center;min-height:1em}
@@ -155,7 +157,7 @@ body.catalogo .total .l{display:none}
         <div class="prazo" id="prazo"></div>
       </div>
       <a class="enviar" id="enviar" href="#" target="_blank" rel="noopener" aria-disabled="true">Enviar pedido no WhatsApp</a>
-      <div style="text-align:center"><button class="sec" id="copiar" type="button">Copiar mensagem do pedido</button></div>
+      <div style="text-align:center"><button class="sec" id="copiar" type="button"><svg class="ico" viewBox="0 -960 960 960" aria-hidden="true" focusable="false"><path d="M360-240q-33 0-56.5-23.5T280-320v-480q0-33 23.5-56.5T360-880h360q33 0 56.5 23.5T800-800v480q0 33-23.5 56.5T720-240H360Zm0-80h360v-480H360v480ZM200-80q-33 0-56.5-23.5T120-160v-520q0-17 11.5-28.5T160-720q17 0 28.5 11.5T200-680v520h400q17 0 28.5 11.5T640-120q0 17-11.5 28.5T600-80H200Zm160-240v-480 480Z"/></svg>Copiar mensagem do pedido</button></div>
       <div class="toast" id="toast" aria-live="polite"></div>
       <div class="rodape">WhatsApp <b>(85) 9 8219-7478</b> · Instagram <b>@artesmanuaisartesanais</b></div>
     </aside>

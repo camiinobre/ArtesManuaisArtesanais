@@ -124,6 +124,10 @@ h2{font:800 clamp(1.7rem,3.4vw,2.4rem)/1.1 var(--titulo);color:var(--indigo);mar
 .encomenda li.com-foto button:focus-visible{outline:3px solid var(--hibisco);outline-offset:4px}
 .encomenda li.com-foto img{width:100%;height:auto;border-radius:10px}
 @media (max-width:520px){.encomenda li.com-foto{grid-column:auto}}
+
+/* sinal de ampliar nas fotos: ícone zoom_in do Material Symbols Rounded (Google), licença Apache 2.0 em LICENCA-material-symbols.txt */
+.produto button,.medidas .ampliar,.encomenda li.com-foto button{position:relative}
+.produto button::after,.medidas .ampliar::after,.encomenda li.com-foto button::after{content:"";position:absolute;right:8px;bottom:8px;width:30px;height:30px;border-radius:50%;background:var(--papel) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 -960 960 960'%3E%3Cpath fill='%232A0BA8' d='M340-540h-40q-17 0-28.5-11.5T260-580q0-17 11.5-28.5T300-620h40v-40q0-17 11.5-28.5T380-700q17 0 28.5 11.5T420-660v40h40q17 0 28.5 11.5T500-580q0 17-11.5 28.5T460-540h-40v40q0 17-11.5 28.5T380-460q-17 0-28.5-11.5T340-500v-40Zm40 220q-109 0-184.5-75.5T120-580q0-109 75.5-184.5T380-840q109 0 184.5 75.5T640-580q0 44-14 83t-38 69l224 224q11 11 11 28t-11 28q-11 11-28 11t-28-11L532-372q-30 24-69 38t-83 14Zm0-80q75 0 127.5-52.5T560-580q0-75-52.5-127.5T380-760q-75 0-127.5 52.5T200-580q0 75 52.5 127.5T380-400Z'/%3E%3C/svg%3E") center/18px no-repeat;box-shadow:0 1px 3px rgba(29,10,110,.3);pointer-events:none}
 .encomenda li h3{font:800 1.25rem/1.2 var(--titulo);color:var(--hibisco);margin:0 0 6px}
 .encomenda li p{margin:0}
 
