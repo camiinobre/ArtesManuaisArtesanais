@@ -175,7 +175,7 @@ const PRAZO = "Pronto em até 3 dias úteis";
 const MODO = "vitrine";
 const CATALOGO = MODO === "catalogo";
 const VITRINE = MODO === "vitrine";
-const CORES_CAMISETA = ["Branca","Preta","Vermelha","Amarela"];
+const CORES_CAMISETA = ["Branca","Preta","Vermelha","Amarela","Bege","Azul-marinho","Rosa"];
 const TAMANHOS = ["PP","P","M","G","GG"];
 const C = (id,tipo,nome,preco,extra={}) => ({id,tipo,nome,preco,...extra});
 const PRODUTOS = {
@@ -277,6 +277,17 @@ const PRODUTOS = {
     C("nordeste-preta","Camiseta","O Nordeste faz tudo",30,{camiseta:true,fotoCor:{Preta:"nordeste-preta",Branca:"nordeste-branca"}}),
     C("bruxas","Camiseta","Bruxas não se curvam ao fascismo",30,{camiseta:true}),
     C("estrela-que-brilha","Camiseta","A estrela que brilha",30,{camiseta:true}),
+    C("nossa-senhora-camiseta","Camiseta","Eu não sou santa, mas sei que a santa me adora",65,{camiseta:true,fotoCor:{Branca:"nossa-senhora-camiseta"}}),
+    C("mulher-oculos-camiseta","Camiseta","Imagina o que as mulheres produziriam se também tivessem uma esposa em casa",65,{camiseta:true,fotoCor:{Bege:"mulher-oculos-camiseta"}}),
+    C("meu-sangue-latino","Camiseta","Meu sangue latino, minha alma cativa",65,{camiseta:true,fotoCor:{Preta:"meu-sangue-latino"}}),
+    C("desobediencia-camiseta","Camiseta","Nunca reverenciar, sempre desobedecer",65,{camiseta:true,fotoCor:{"Azul-marinho":"desobediencia-camiseta"}}),
+    C("nada-te-afeta","Camiseta","Nada te afeta quando você já está louca",65,{camiseta:true,fotoCor:{Preta:"nada-te-afeta"}}),
+    C("2000","Camiseta","2000",65,{camiseta:true,fotoCor:{Preta:"2000"}}),
+    C("sou-doce","Camiseta","Sou doce, dengosa, polida",65,{camiseta:true,fotoCor:{Branca:"sou-doce"}}),
+    C("praticar-a-rebeldia-camiseta","Camiseta","Praticar a rebeldia de não ser perfeita",65,{camiseta:true,fotoCor:{Branca:"praticar-a-rebeldia-camiseta"}}),
+    C("latina-demais-camiseta","Camiseta","Latina demais para ser minimalista",65,{camiseta:true,fotoCor:{Branca:"latina-demais-camiseta"}}),
+    C("caramelo-futebol-clube","Camiseta","Caramelo Futebol Clube",65,{camiseta:true,fotoCor:{Branca:"caramelo-futebol-clube"}}),
+    C("nao-sou-dificil","Camiseta","Não sou difícil, vocês é que são muito simples",65,{camiseta:true,fotoCor:{Rosa:"nao-sou-dificil"}}),
   ],
 };
 const ENCOMENDA = [
