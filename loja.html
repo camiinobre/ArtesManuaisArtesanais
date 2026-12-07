@@ -561,7 +561,7 @@ function renderPix(c){
     <div class="copia" id="pix-codigo">${esc(codigoPix)}</div>
     <details style="width:100%"><summary style="cursor:pointer;font-weight:700">Mostrar QR Code (para pagar de outro aparelho)</summary>
       <div class="qr" style="margin:10px auto 0" role="img" aria-label="QR Code do Pix de ${brl(c.pix)}">${qrSvg(codigoPix)}</div></details>
-    <p class="recebedor">Recebedora: <b>${esc(PIX.nome)}</b><br>CNPJ ${PIX.chave.replace(/^(\d{2})(\d{3})(\d{3})(\d{4})(\d{2})$/,"$1.$2.$3/$4-$5")}</p>
+    <p class="recebedor">Recebedora: <b>Artes Manuais Artesanais</b> (${esc(PIX.nome)})<br>CNPJ ${PIX.chave.replace(/^(\d{2})(\d{3})(\d{3})(\d{4})(\d{2})$/,"$1.$2.$3/$4-$5")}</p>
     <ol class="passos"><li>Copie o código e pague no app do seu banco (Pix copia e cola).</li><li>Confira o nome da recebedora antes de confirmar.</li><li>Envie o pedido no WhatsApp com o comprovante.</li></ol>
   </div>`;
 }
