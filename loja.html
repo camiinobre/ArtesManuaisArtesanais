@@ -116,6 +116,8 @@ input[type=text],textarea{font:inherit;font-size:16px;color:var(--tinta);backgro
 .principal.amarelo{background:#FCD71A;color:#1D0A6E}
 .principal.wpp{background:#17703f;color:#fff}
 .principal[aria-disabled="true"]{opacity:.4;pointer-events:none}
+/* ícones: Material Symbols Rounded (Google), licença Apache 2.0 em LICENCA-material-symbols.txt */
+.ico{width:20px;height:20px;vertical-align:-4px;margin-right:6px;fill:currentColor}
 .secundario{border:0;background:transparent;color:var(--indigo);text-decoration:underline;font-weight:700;cursor:pointer;padding:4px}
 
 /* Sacola */
@@ -182,7 +184,7 @@ body.vitrine #grupo-pag,body.vitrine #pix-area,body.vitrine .selo.pix,body.vitri
 
 <div class="barra" id="barra" aria-live="polite">
   <div><b id="barra-total">R$ 0,00</b><small id="barra-qtd">0 peças</small></div>
-  <button type="button" id="abrir-sacola">Ver sacola</button>
+  <button type="button" id="abrir-sacola"><svg class="ico" viewBox="0 -960 960 960" aria-hidden="true" focusable="false"><path d="M240-80q-33 0-56.5-23.5T160-160v-480q0-33 23.5-56.5T240-720h80q0-66 47-113t113-47q66 0 113 47t47 113h80q33 0 56.5 23.5T800-640v480q0 33-23.5 56.5T720-80H240Zm0-80h480v-480h-80v80q0 17-11.5 28.5T600-520q-17 0-28.5-11.5T560-560v-80H400v80q0 17-11.5 28.5T360-520q-17 0-28.5-11.5T320-560v-80h-80v480Zm160-560h160q0-33-23.5-56.5T480-800q-33 0-56.5 23.5T400-720ZM240-160v-480 480Z"/></svg><span>Ver sacola</span></button>
 </div>
 
 <dialog class="folha" id="det" aria-labelledby="det-titulo">
@@ -555,7 +557,7 @@ function renderPix(c){
     <div class="pix-valor">${brl(c.pix)}</div>
     ${PIX_DESCONTO>0?`<p class="nota">Já com ${Math.round(PIX_DESCONTO*100)}% de desconto no Pix.</p>`:""}
     ${fora?`<p class="nota">Valor das peças. ${fora[0].toUpperCase()+fora.slice(1)} a gente combina no WhatsApp.</p>`:""}
-    <button class="principal" type="button" id="copiar-pix" style="width:100%">Copiar código Pix</button>
+    <button class="principal" type="button" id="copiar-pix" style="width:100%"><svg class="ico" viewBox="0 -960 960 960" aria-hidden="true" focusable="false"><path d="M360-240q-33 0-56.5-23.5T280-320v-480q0-33 23.5-56.5T360-880h360q33 0 56.5 23.5T800-800v480q0 33-23.5 56.5T720-240H360Zm0-80h360v-480H360v480ZM200-80q-33 0-56.5-23.5T120-160v-520q0-17 11.5-28.5T160-720q17 0 28.5 11.5T200-680v520h400q17 0 28.5 11.5T640-120q0 17-11.5 28.5T600-80H200Zm160-240v-480 480Z"/></svg>Copiar código Pix</button>
     <div class="copia" id="pix-codigo">${esc(codigoPix)}</div>
     <details style="width:100%"><summary style="cursor:pointer;font-weight:700">Mostrar QR Code (para pagar de outro aparelho)</summary>
       <div class="qr" style="margin:10px auto 0" role="img" aria-label="QR Code do Pix de ${brl(c.pix)}">${qrSvg(codigoPix)}</div></details>
@@ -640,7 +642,7 @@ if(CATALOGO){
   $(".capa h1").innerHTML = "Escolha as peças e fale com a gente no <span>WhatsApp</span>";
   $(".capa p").textContent = "Toque nas peças para ver os detalhes e monte sua lista. Preço, prazo e entrega a gente passa pela conversa.";
   $("#sacola-titulo").textContent = "Sua lista";
-  $("#abrir-sacola").textContent = "Ver lista";
+  $("#abrir-sacola span").textContent = "Ver lista";
   $("#enviar").textContent = "Enviar lista no WhatsApp";
 }
 if(VITRINE){
