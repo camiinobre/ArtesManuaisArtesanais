@@ -2,6 +2,10 @@
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
+<!-- A loja oficial agora é a Nuvemshop: esta página leva a cliente para lá. Para reativar o site, apague as três linhas abaixo. -->
+<meta http-equiv="refresh" content="0; url=https://artesmanuaisartesanais.com.br/">
+<link rel="canonical" href="https://artesmanuaisartesanais.com.br/">
+<script>location.replace("https://artesmanuaisartesanais.com.br/");</script>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Monte seu pedido | Artes Manuais Artesanais</title>
 <meta name="description" content="Escolha canecas, copos, camisetas e outras peças feitas à mão e envie o pedido pelo WhatsApp.">
@@ -10,6 +14,7 @@
 <meta property="og:image" content="img/og.png">
 <link rel="icon" href="img/favicon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Caveat:wght@600&family=Nunito:wght@400;600;800&display=swap">
 <style>
 /* Layout: bancada de peças à esquerda, comanda de papel fixa à direita (vira gaveta no celular) */
@@ -92,6 +97,8 @@ main{display:grid;grid-template-columns:minmax(0,1fr) 360px;gap:28px;align-items
 .enviar{display:flex;align-items:center;justify-content:center;gap:8px;text-decoration:none;font-weight:800;font-size:16px;border-radius:12px;padding:12px;background:var(--indigo);color:var(--papel)}
 .enviar[aria-disabled="true"]{opacity:.4;pointer-events:none}
 .sec{font:inherit;font-weight:700;background:transparent;border:0;color:var(--indigo);text-decoration:underline;cursor:pointer;padding:2px}
+/* ícones: Material Symbols Rounded (Google), licença Apache 2.0 em LICENCA-material-symbols.txt */
+.ico{width:20px;height:20px;vertical-align:-4px;margin-right:6px;fill:currentColor}
 .rodape{font-size:13px;color:var(--suave);text-align:center}
 .rodape b{color:var(--tinta);user-select:all}
 .toast{font-size:13px;color:var(--ok);text-align:center;min-height:1em}
@@ -154,7 +161,7 @@ body.catalogo .total .l{display:none}
         <div class="prazo" id="prazo"></div>
       </div>
       <a class="enviar" id="enviar" href="#" target="_blank" rel="noopener" aria-disabled="true">Enviar pedido no WhatsApp</a>
-      <div style="text-align:center"><button class="sec" id="copiar" type="button">Copiar mensagem do pedido</button></div>
+      <div style="text-align:center"><button class="sec" id="copiar" type="button"><svg class="ico" viewBox="0 -960 960 960" aria-hidden="true" focusable="false"><path d="M360-240q-33 0-56.5-23.5T280-320v-480q0-33 23.5-56.5T360-880h360q33 0 56.5 23.5T800-800v480q0 33-23.5 56.5T720-240H360Zm0-80h360v-480H360v480ZM200-80q-33 0-56.5-23.5T120-160v-520q0-17 11.5-28.5T160-720q17 0 28.5 11.5T200-680v520h400q17 0 28.5 11.5T640-120q0 17-11.5 28.5T600-80H200Zm160-240v-480 480Z"/></svg>Copiar mensagem do pedido</button></div>
       <div class="toast" id="toast" aria-live="polite"></div>
       <div class="rodape">WhatsApp <b>(85) 9 8219-7478</b> · Instagram <b>@artesmanuaisartesanais</b></div>
     </aside>
@@ -169,12 +176,12 @@ const PRAZO = "Pronto em até 3 dias úteis";
 /* MODO DO SITE (mude só a palavra entre aspas):
    "catalogo" = sem preços e sem Pix: a cliente manda a lista no WhatsApp e pergunta o preço;
    "vitrine"  = com preços, sem Pix e sem envio para outra cidade: pedido e pagamento combinados no WhatsApp,
-                só retirada ou entrega em Fortaleza. Ligar só depois que a contabilidade confirmar que pode;
+                só retirada ou entrega em Fortaleza. Ligar só depois que a contabilidade confirmar que pode (modo atual);
    "loja"     = completo, com Pix e envio pelos Correios (quando o certificado A1 estiver ativo). */
 const MODO = "vitrine";
 const CATALOGO = MODO === "catalogo";
 const VITRINE = MODO === "vitrine";
-const CORES_CAMISETA = ["Branca","Preta","Vermelha","Amarela"];
+const CORES_CAMISETA = ["Branca","Preta","Vermelha","Amarela","Bege","Azul-marinho","Rosa"];
 const TAMANHOS = ["PP","P","M","G","GG"];
 const C = (id,tipo,nome,preco,extra={}) => ({id,tipo,nome,preco,...extra});
 const PRODUTOS = {
@@ -274,8 +281,19 @@ const PRODUTOS = {
   ],
   camisetas:[
     C("nordeste-preta","Camiseta","O Nordeste faz tudo",30,{camiseta:true,fotoCor:{Preta:"nordeste-preta",Branca:"nordeste-branca"}}),
-    C("bruxas","Camiseta","Bruxas não se curvam ao fascismo",30,{camiseta:true}),
+    C("bruxas","Camiseta","Bruxas não se curvam ao fascismo",65,{camiseta:true}),
     C("estrela-que-brilha","Camiseta","A estrela que brilha",30,{camiseta:true}),
+    C("nossa-senhora-camiseta","Camiseta","Eu não sou santa, mas sei que a santa me adora",65,{camiseta:true,fotoCor:{Branca:"nossa-senhora-camiseta"}}),
+    C("mulher-oculos-camiseta","Camiseta","Imagina o que as mulheres produziriam se também tivessem uma esposa em casa",65,{camiseta:true,fotoCor:{Bege:"mulher-oculos-camiseta"}}),
+    C("meu-sangue-latino","Camiseta","Meu sangue latino, minha alma cativa",65,{camiseta:true,fotoCor:{Preta:"meu-sangue-latino"}}),
+    C("desobediencia-camiseta","Camiseta","Nunca reverenciar, sempre desobedecer",65,{camiseta:true,fotoCor:{"Azul-marinho":"desobediencia-camiseta"}}),
+    C("nada-te-afeta","Camiseta","Nada te afeta quando você já está louca",65,{camiseta:true,fotoCor:{Preta:"nada-te-afeta"}}),
+    C("2000","Camiseta","2000",65,{camiseta:true,fotoCor:{Preta:"2000"}}),
+    C("sou-doce","Camiseta","Sou doce, dengosa, polida",65,{camiseta:true,fotoCor:{Branca:"sou-doce"}}),
+    C("praticar-a-rebeldia-camiseta","Camiseta","Praticar a rebeldia de não ser perfeita",65,{camiseta:true,fotoCor:{Branca:"praticar-a-rebeldia-camiseta"}}),
+    C("latina-demais-camiseta","Camiseta","Latina demais para ser minimalista",65,{camiseta:true,fotoCor:{Branca:"latina-demais-camiseta"}}),
+    C("caramelo-futebol-clube","Camiseta","Caramelo Futebol Clube",65,{camiseta:true,fotoCor:{Branca:"caramelo-futebol-clube"}}),
+    C("nao-sou-dificil","Camiseta","Não sou difícil, vocês é que são muito simples",65,{camiseta:true,fotoCor:{Rosa:"nao-sou-dificil"}}),
   ],
 };
 const ENCOMENDA = [

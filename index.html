@@ -2,6 +2,10 @@
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
+<!-- A loja oficial agora é a Nuvemshop: esta página leva a cliente para lá. Para reativar o site, apague as três linhas abaixo. -->
+<meta http-equiv="refresh" content="0; url=https://artesmanuaisartesanais.com.br/">
+<link rel="canonical" href="https://artesmanuaisartesanais.com.br/">
+<script>location.replace("https://artesmanuaisartesanais.com.br/");</script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Artes Manuais Artesanais | Personalizados feitos à mão</title>
 <meta name="description" content="Canecas, copos, camisetas e personalizados feitos à mão em Fortaleza. Encomende pelo WhatsApp ou compre na Shopee.">
@@ -124,6 +128,10 @@ h2{font:800 clamp(1.7rem,3.4vw,2.4rem)/1.1 var(--titulo);color:var(--indigo);mar
 .encomenda li.com-foto button:focus-visible{outline:3px solid var(--hibisco);outline-offset:4px}
 .encomenda li.com-foto img{width:100%;height:auto;border-radius:10px}
 @media (max-width:520px){.encomenda li.com-foto{grid-column:auto}}
+
+/* sinal de ampliar nas fotos: ícone zoom_in do Material Symbols Rounded (Google), licença Apache 2.0 em LICENCA-material-symbols.txt */
+.produto button,.medidas .ampliar,.encomenda li.com-foto button{position:relative}
+.produto button::after,.medidas .ampliar::after,.encomenda li.com-foto button::after{content:"";position:absolute;right:8px;bottom:8px;width:30px;height:30px;border-radius:50%;background:var(--papel) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 -960 960 960'%3E%3Cpath fill='%232A0BA8' d='M340-540h-40q-17 0-28.5-11.5T260-580q0-17 11.5-28.5T300-620h40v-40q0-17 11.5-28.5T380-700q17 0 28.5 11.5T420-660v40h40q17 0 28.5 11.5T500-580q0 17-11.5 28.5T460-540h-40v40q0 17-11.5 28.5T380-460q-17 0-28.5-11.5T340-500v-40Zm40 220q-109 0-184.5-75.5T120-580q0-109 75.5-184.5T380-840q109 0 184.5 75.5T640-580q0 44-14 83t-38 69l224 224q11 11 11 28t-11 28q-11 11-28 11t-28-11L532-372q-30 24-69 38t-83 14Zm0-80q75 0 127.5-52.5T560-580q0-75-52.5-127.5T380-760q-75 0-127.5 52.5T200-580q0 75 52.5 127.5T380-400Z'/%3E%3C/svg%3E") center/18px no-repeat;box-shadow:0 1px 3px rgba(29,10,110,.3);pointer-events:none}
 .encomenda li h3{font:800 1.25rem/1.2 var(--titulo);color:var(--hibisco);margin:0 0 6px}
 .encomenda li p{margin:0}
 
@@ -208,7 +216,7 @@ dialog .fechar{position:absolute;top:8px;right:8px;background:var(--girassol);co
   <section id="canecas">
     <div class="wrap">
       <h2>Canecas e copos</h2>
-      <p class="intro">Cada peça sai com uma frase ou arte autoral. Toque na foto para ver maior e no link para pedir a sua.</p>
+      <p class="intro">Cada peça sai com uma frase ou arte autoral.</p>
       <ul class="grade" id="grade-canecas"></ul>
     </div>
   </section>
@@ -220,7 +228,7 @@ dialog .fechar{position:absolute;top:8px;right:8px;background:var(--girassol);co
       <ul class="grade" id="grade-camisetas"></ul>
       <div class="medidas" id="medidas">
         <h3>Tabela de medidas</h3>
-        <p>Camiseta tradicional premium, unissex, 100% algodão. Toque na imagem para ver maior.</p>
+        <p>Camiseta tradicional premium, unissex, 100% algodão.</p>
         <button type="button" class="ampliar" data-img="img/tabela-medidas.webp" data-nome="Tabela de medidas" aria-label="Ampliar tabela de medidas">
           <img src="img/tabela-medidas-sm.webp" width="600" height="600" loading="lazy" alt="Tabela de medidas da camiseta, altura do ombro à barra por largura de lateral a lateral: PP 63 por 44 cm, P 70 por 49 cm, M 71 por 51 cm, G 75 por 55 cm, GG 77 por 58 cm. Pode haver diferença de até 1,5 cm.">
         </button>
@@ -231,7 +239,7 @@ dialog .fechar{position:absolute;top:8px;right:8px;background:var(--girassol);co
   <section id="quadros" class="quadros">
     <div class="wrap">
       <h2>Quadros</h2>
-      <p class="intro">Quadros com frases e artes autorais. Toque na foto para ver maior e no link para pedir.</p>
+      <p class="intro">Quadros com frases e artes autorais.</p>
       <ul class="grade" id="grade-quadros"></ul>
     </div>
   </section>
@@ -239,7 +247,7 @@ dialog .fechar{position:absolute;top:8px;right:8px;background:var(--girassol);co
   <section id="bottons" class="quadros">
     <div class="wrap">
       <h2>Bottons</h2>
-      <p class="intro">Bottons de acrílico. Peças únicas. Toque na foto para ver maior e no link para pedir.</p>
+      <p class="intro">Bottons de acrílico. Peças únicas.</p>
       <ul class="grade" id="grade-bottons"></ul>
     </div>
   </section>
@@ -247,7 +255,7 @@ dialog .fechar{position:absolute;top:8px;right:8px;background:var(--girassol);co
   <section id="imas" class="quadros">
     <div class="wrap">
       <h2>Ímãs</h2>
-      <p class="intro">Ímãs de acrílico para geladeira. Peças únicas. Toque na foto para ver maior e no link para pedir.</p>
+      <p class="intro">Ímãs de acrílico para geladeira. Peças únicas.</p>
       <ul class="grade" id="grade-imas"></ul>
     </div>
   </section>
@@ -255,7 +263,7 @@ dialog .fechar{position:absolute;top:8px;right:8px;background:var(--girassol);co
   <section id="natal" class="quadros">
     <div class="wrap">
       <h2>Enfeites de Natal</h2>
-      <p class="intro">Cerâmica fria modelada e pintada à mão, para pendurar na árvore, com cordão. Cada enfeite é peça única. Toque na foto para ver maior e no link para pedir.</p>
+      <p class="intro">Cerâmica fria modelada e pintada à mão, para pendurar na árvore, com cordão. Cada enfeite é peça única.</p>
       <ul class="grade" id="grade-natal"></ul>
     </div>
   </section>
@@ -311,7 +319,7 @@ const WPP = '5585982197478';
 /* MODO DO SITE (mude só a palavra entre aspas):
    "catalogo" = sem preços e sem Pix: a cliente manda a lista no WhatsApp e pergunta o preço;
    "vitrine"  = com preços, sem Pix e sem envio para outra cidade: pedido e pagamento combinados no WhatsApp,
-                só retirada ou entrega em Fortaleza. Ligar só depois que a contabilidade confirmar que pode;
+                só retirada ou entrega em Fortaleza. Ligar só depois que a contabilidade confirmar que pode (modo atual);
    "loja"     = completo, com Pix e envio pelos Correios (quando o certificado A1 estiver ativo). */
 const MODO = "vitrine";
 const CATALOGO = MODO === "catalogo";
@@ -348,10 +356,21 @@ const canecas = [
   ['nao-me-comove','Não me comove o pranto de quem é ruim','Copo americano',12],
 ];
 const camisetas = [
-  ['nordeste-branca','O Nordeste faz tudo','Camiseta branca'],
-  ['nordeste-preta','O Nordeste faz tudo','Camiseta preta'],
-  ['bruxas','Bruxas não se curvam ao fascismo','Camiseta'],
-  ['estrela-que-brilha','A estrela que brilha','Camiseta branca'],
+  ['nordeste-branca','O Nordeste faz tudo','Camiseta branca',30],
+  ['nordeste-preta','O Nordeste faz tudo','Camiseta preta',30],
+  ['bruxas','Bruxas não se curvam ao fascismo','Camiseta',65],
+  ['estrela-que-brilha','A estrela que brilha','Camiseta branca',30],
+  ['nossa-senhora-camiseta','Eu não sou santa, mas sei que a santa me adora','Camiseta branca',65],
+  ['mulher-oculos-camiseta','Imagina o que as mulheres produziriam se também tivessem uma esposa em casa','Camiseta bege',65],
+  ['meu-sangue-latino','Meu sangue latino, minha alma cativa','Camiseta preta',65],
+  ['desobediencia-camiseta','Nunca reverenciar, sempre desobedecer','Camiseta azul-marinho',65],
+  ['nada-te-afeta','Nada te afeta quando você já está louca','Camiseta preta',65],
+  ['2000','2000','Camiseta preta',65],
+  ['sou-doce','Sou doce, dengosa, polida','Camiseta branca',65],
+  ['praticar-a-rebeldia-camiseta','Praticar a rebeldia de não ser perfeita','Camiseta branca',65],
+  ['latina-demais-camiseta','Latina demais para ser minimalista','Camiseta branca',65],
+  ['caramelo-futebol-clube','Caramelo Futebol Clube','Camiseta branca',65],
+  ['nao-sou-dificil','Não sou difícil, vocês é que são muito simples','Camiseta rosa',65],
 ];
 const quadros = [
   ['bruxa',"As más vão para onde querem",'Quadro',35],

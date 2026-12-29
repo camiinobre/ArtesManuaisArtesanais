@@ -2,6 +2,10 @@
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
+<!-- A loja oficial agora é a Nuvemshop: esta página leva a cliente para lá. Para reativar o site, apague as três linhas abaixo. -->
+<meta http-equiv="refresh" content="0; url=https://artesmanuaisartesanais.com.br/">
+<link rel="canonical" href="https://artesmanuaisartesanais.com.br/">
+<script>location.replace("https://artesmanuaisartesanais.com.br/");</script>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Loja | Artes Manuais Artesanais</title>
 <meta name="description" content="Canecas, copos, camisetas, quadros e enfeites feitos à mão em Fortaleza. Escolha as peças e fale com a gente pelo WhatsApp.">
@@ -116,6 +120,8 @@ input[type=text],textarea{font:inherit;font-size:16px;color:var(--tinta);backgro
 .principal.amarelo{background:#FCD71A;color:#1D0A6E}
 .principal.wpp{background:#17703f;color:#fff}
 .principal[aria-disabled="true"]{opacity:.4;pointer-events:none}
+/* ícones: Material Symbols Rounded (Google), licença Apache 2.0 em LICENCA-material-symbols.txt */
+.ico{width:20px;height:20px;vertical-align:-4px;margin-right:6px;fill:currentColor}
 .secundario{border:0;background:transparent;color:var(--indigo);text-decoration:underline;font-weight:700;cursor:pointer;padding:4px}
 
 /* Sacola */
@@ -182,7 +188,7 @@ body.vitrine #grupo-pag,body.vitrine #pix-area,body.vitrine .selo.pix,body.vitri
 
 <div class="barra" id="barra" aria-live="polite">
   <div><b id="barra-total">R$ 0,00</b><small id="barra-qtd">0 peças</small></div>
-  <button type="button" id="abrir-sacola">Ver sacola</button>
+  <button type="button" id="abrir-sacola"><svg class="ico" viewBox="0 -960 960 960" aria-hidden="true" focusable="false"><path d="M240-80q-33 0-56.5-23.5T160-160v-480q0-33 23.5-56.5T240-720h80q0-66 47-113t113-47q66 0 113 47t47 113h80q33 0 56.5 23.5T800-640v480q0 33-23.5 56.5T720-80H240Zm0-80h480v-480h-80v80q0 17-11.5 28.5T600-520q-17 0-28.5-11.5T560-560v-80H400v80q0 17-11.5 28.5T360-520q-17 0-28.5-11.5T320-560v-80h-80v480Zm160-560h160q0-33-23.5-56.5T480-800q-33 0-56.5 23.5T400-720ZM240-160v-480 480Z"/></svg><span>Ver sacola</span></button>
 </div>
 
 <dialog class="folha" id="det" aria-labelledby="det-titulo">
@@ -239,13 +245,13 @@ const PRAZO = "Pronto em até 3 dias úteis após a confirmação";
 /* MODO DO SITE (mude só a palavra entre aspas):
    "catalogo" = sem preços e sem Pix: a cliente manda a lista no WhatsApp e pergunta o preço;
    "vitrine"  = com preços, sem Pix e sem envio para outra cidade: pedido e pagamento combinados no WhatsApp,
-                só retirada ou entrega em Fortaleza. Ligar só depois que a contabilidade confirmar que pode;
+                só retirada ou entrega em Fortaleza. Ligar só depois que a contabilidade confirmar que pode (modo atual);
    "loja"     = completo, com Pix e envio pelos Correios (quando o certificado A1 estiver ativo). */
 const MODO = "vitrine";
 const CATALOGO = MODO === "catalogo";
 const VITRINE = MODO === "vitrine";
 const SAC = CATALOGO ? "lista" : "sacola";
-const CORES_CAMISETA = ["Branca","Preta","Vermelha","Amarela"];
+const CORES_CAMISETA = ["Branca","Preta","Vermelha","Amarela","Bege","Azul-marinho","Rosa"];
 const TAMANHOS = ["PP","P","M","G","GG"];
 
 const CATS = [
@@ -290,8 +296,19 @@ const PRODUTOS = [
   P("exu-na-defesa","copos","Copo de vidro","Exu na defesa, eu mesma no ataque",35,{estoque:2,pronta:true}),
   P("nao-me-comove","copos","Copo americano","Não me comove o pranto de quem é ruim",12,{estoque:5,pronta:true}),
   P("nordeste-preta","camisetas","Camiseta","O Nordeste faz tudo",30,{cores:CORES_CAMISETA,tamanhos:TAMANHOS,fotoCor:{Preta:"nordeste-preta",Branca:"nordeste-branca"}}),
-  P("bruxas","camisetas","Camiseta","Bruxas não se curvam ao fascismo",30,{cores:CORES_CAMISETA,tamanhos:TAMANHOS}),
+  P("bruxas","camisetas","Camiseta","Bruxas não se curvam ao fascismo",65,{cores:CORES_CAMISETA,tamanhos:TAMANHOS}),
   P("estrela-que-brilha","camisetas","Camiseta","A estrela que brilha",30,{cores:CORES_CAMISETA,tamanhos:TAMANHOS}),
+  P("nossa-senhora-camiseta","camisetas","Camiseta","Eu não sou santa, mas sei que a santa me adora",65,{cores:CORES_CAMISETA,tamanhos:TAMANHOS,fotoCor:{Branca:"nossa-senhora-camiseta"}}),
+  P("mulher-oculos-camiseta","camisetas","Camiseta","Imagina o que as mulheres produziriam se também tivessem uma esposa em casa",65,{cores:CORES_CAMISETA,tamanhos:TAMANHOS,fotoCor:{Bege:"mulher-oculos-camiseta"}}),
+  P("meu-sangue-latino","camisetas","Camiseta","Meu sangue latino, minha alma cativa",65,{cores:CORES_CAMISETA,tamanhos:TAMANHOS,fotoCor:{Preta:"meu-sangue-latino"}}),
+  P("desobediencia-camiseta","camisetas","Camiseta","Nunca reverenciar, sempre desobedecer",65,{cores:CORES_CAMISETA,tamanhos:TAMANHOS,fotoCor:{"Azul-marinho":"desobediencia-camiseta"}}),
+  P("nada-te-afeta","camisetas","Camiseta","Nada te afeta quando você já está louca",65,{cores:CORES_CAMISETA,tamanhos:TAMANHOS,fotoCor:{Preta:"nada-te-afeta"}}),
+  P("2000","camisetas","Camiseta","2000",65,{cores:CORES_CAMISETA,tamanhos:TAMANHOS,fotoCor:{Preta:"2000"}}),
+  P("sou-doce","camisetas","Camiseta","Sou doce, dengosa, polida",65,{cores:CORES_CAMISETA,tamanhos:TAMANHOS,fotoCor:{Branca:"sou-doce"}}),
+  P("praticar-a-rebeldia-camiseta","camisetas","Camiseta","Praticar a rebeldia de não ser perfeita",65,{cores:CORES_CAMISETA,tamanhos:TAMANHOS,fotoCor:{Branca:"praticar-a-rebeldia-camiseta"}}),
+  P("latina-demais-camiseta","camisetas","Camiseta","Latina demais para ser minimalista",65,{cores:CORES_CAMISETA,tamanhos:TAMANHOS,fotoCor:{Branca:"latina-demais-camiseta"}}),
+  P("caramelo-futebol-clube","camisetas","Camiseta","Caramelo Futebol Clube",65,{cores:CORES_CAMISETA,tamanhos:TAMANHOS,fotoCor:{Branca:"caramelo-futebol-clube"}}),
+  P("nao-sou-dificil","camisetas","Camiseta","Não sou difícil, vocês é que são muito simples",65,{cores:CORES_CAMISETA,tamanhos:TAMANHOS,fotoCor:{Rosa:"nao-sou-dificil"}}),
   P("bruxa","quadros","Quadro","As más vão para onde querem",35,{estoque:1,pronta:true}),
   P("caderno","quadros","Quadro","Caderno rosa",25,{estoque:1,pronta:true}),
   P("memoria-afetiva","quadros","Quadro","Quadro da memória afetiva",25,{estoque:1,pronta:true}),
@@ -544,11 +561,11 @@ function renderPix(c){
     <div class="pix-valor">${brl(c.pix)}</div>
     ${PIX_DESCONTO>0?`<p class="nota">Já com ${Math.round(PIX_DESCONTO*100)}% de desconto no Pix.</p>`:""}
     ${fora?`<p class="nota">Valor das peças. ${fora[0].toUpperCase()+fora.slice(1)} a gente combina no WhatsApp.</p>`:""}
-    <button class="principal" type="button" id="copiar-pix" style="width:100%">Copiar código Pix</button>
+    <button class="principal" type="button" id="copiar-pix" style="width:100%"><svg class="ico" viewBox="0 -960 960 960" aria-hidden="true" focusable="false"><path d="M360-240q-33 0-56.5-23.5T280-320v-480q0-33 23.5-56.5T360-880h360q33 0 56.5 23.5T800-800v480q0 33-23.5 56.5T720-240H360Zm0-80h360v-480H360v480ZM200-80q-33 0-56.5-23.5T120-160v-520q0-17 11.5-28.5T160-720q17 0 28.5 11.5T200-680v520h400q17 0 28.5 11.5T640-120q0 17-11.5 28.5T600-80H200Zm160-240v-480 480Z"/></svg>Copiar código Pix</button>
     <div class="copia" id="pix-codigo">${esc(codigoPix)}</div>
     <details style="width:100%"><summary style="cursor:pointer;font-weight:700">Mostrar QR Code (para pagar de outro aparelho)</summary>
       <div class="qr" style="margin:10px auto 0" role="img" aria-label="QR Code do Pix de ${brl(c.pix)}">${qrSvg(codigoPix)}</div></details>
-    <p class="recebedor">Recebedora: <b>${esc(PIX.nome)}</b><br>CNPJ ${PIX.chave.replace(/^(\d{2})(\d{3})(\d{3})(\d{4})(\d{2})$/,"$1.$2.$3/$4-$5")}</p>
+    <p class="recebedor">Recebedora: <b>Artes Manuais Artesanais</b> (${esc(PIX.nome)})<br>CNPJ ${PIX.chave.replace(/^(\d{2})(\d{3})(\d{3})(\d{4})(\d{2})$/,"$1.$2.$3/$4-$5")}</p>
     <ol class="passos"><li>Copie o código e pague no app do seu banco (Pix copia e cola).</li><li>Confira o nome da recebedora antes de confirmar.</li><li>Envie o pedido no WhatsApp com o comprovante.</li></ol>
   </div>`;
 }
@@ -629,7 +646,7 @@ if(CATALOGO){
   $(".capa h1").innerHTML = "Escolha as peças e fale com a gente no <span>WhatsApp</span>";
   $(".capa p").textContent = "Toque nas peças para ver os detalhes e monte sua lista. Preço, prazo e entrega a gente passa pela conversa.";
   $("#sacola-titulo").textContent = "Sua lista";
-  $("#abrir-sacola").textContent = "Ver lista";
+  $("#abrir-sacola span").textContent = "Ver lista";
   $("#enviar").textContent = "Enviar lista no WhatsApp";
 }
 if(VITRINE){
